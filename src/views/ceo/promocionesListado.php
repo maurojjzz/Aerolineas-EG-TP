@@ -740,7 +740,7 @@ function badgeVigenciaPromo(array $p): string {
                                     </div>
                                     <div>
                                         <label class="form-label fw-semibold" style="font-size:0.9rem;" for="descuentoPromocion">Descuento (%) *</label>
-                                        <input type="number" step="0.01" min="1" max="100" name="descuentoPorcentaje" id="descuentoPromocion" class="form-control" placeholder="Ej. 20" required>
+                                        <input type="number" step="0.01" min="1" max="80" name="descuentoPorcentaje" id="descuentoPromocion" class="form-control" placeholder="Ej. 20" required>
                                         <div class="invalid-feedback" role="alert"></div>
                                     </div>
                                     <div class="row g-2">
@@ -769,7 +769,7 @@ function badgeVigenciaPromo(array $p): string {
                                             <i class="bi bi-layers"></i> Acumular con otras promociones (vuelo/ruta/aerolínea)
                                         </label>
                                         <div class="form-text text-muted small">
-                                            Si está activado, esta promo se suma a otras vigentes. Si no, tiene prioridad y bloquea las demás.
+                                            Si está activado, se aplica de forma sucesiva con otras promos acumulables (tope máximo 80%). Si no, tiene prioridad y bloquea las demás.
                                         </div>
                                     </div>
                                 </div>
@@ -893,7 +893,7 @@ function badgeVigenciaPromo(array $p): string {
                                     </div>
                                     <div>
                                         <label class="form-label fw-semibold" style="font-size:0.9rem;" for="editar_descuentoPorcentaje">Descuento (%) *</label>
-                                        <input type="number" step="0.01" min="1" max="100" name="descuentoPorcentaje" id="editar_descuentoPorcentaje" class="form-control" placeholder="Ej. 20" required>
+                                        <input type="number" step="0.01" min="1" max="80" name="descuentoPorcentaje" id="editar_descuentoPorcentaje" class="form-control" placeholder="Ej. 20" required>
                                         <div class="invalid-feedback" role="alert"></div>
                                     </div>
                                     <div class="row g-2">
@@ -922,7 +922,7 @@ function badgeVigenciaPromo(array $p): string {
                                             <i class="bi bi-layers"></i> Acumular con otras promociones (vuelo/ruta/aerolínea)
                                         </label>
                                         <div class="form-text text-muted small">
-                                            Si está activado, esta promo se suma a otras vigentes. Si no, tiene prioridad y bloquea las demás.
+                                            Si está activado, se aplica de forma sucesiva con otras promos acumulables (tope máximo 80%). Si no, tiene prioridad y bloquea las demás.
                                         </div>
                                     </div>
                                 </div>
@@ -1040,7 +1040,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 const n = Number(raw);
                 if (isNaN(n)) return "Ingresá un número válido.";
                 if (n < 1) return "El descuento debe ser de al menos 1%.";
-                if (n > 100) return "El descuento no puede superar el 100%.";
+                if (n > 80) return "El descuento no puede superar el 80%.";
                 if (!/^\d+(\.\d+)?$/.test(raw)) return "Ingresá un número válido.";
                 if (!/^\d+(\.\d{1,2})?$/.test(raw)) return "Usá como máximo 2 decimales.";
                 return "";

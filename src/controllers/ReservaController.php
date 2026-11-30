@@ -96,7 +96,7 @@ class ReservaController {
             foreach ($vuelos as $vuelo) {
                 $id = (int)$vuelo['idVuelo'];
 
-                // Obtener TODAS las promos aplicables (stacking)
+                // Obtener promociones aplicables y calcular descuento compuesto (tope 80%)
                 $promos = $this->promoCtrl->obtenerPromosAplicables(
                     $id,
                     (int)$vuelo['idAerolinea'],
@@ -104,30 +104,12 @@ class ReservaController {
                     $vuelo['codigoDestino'] ?? ''
                 );
 
-                $descuentoTotal = 0;
-                $promoPrincipal = null;
-                foreach ($promos as $p) {
-                    $porcentaje = (float)$p['descuentoPorcentaje'];
-
-                    if ($p['acumulable']) {
-                        $descuentoTotal += $porcentaje;
-                    } else {
-                        $descuentoTotal = $porcentaje;
-                        $promoPrincipal = $p;
-                        break;
-                    }
-
-                    // reserva.idPromocion es un INT con FK: guardamos una sola
-                    // promoción (la de mayor descuento) aunque el precio acumule
-                    // varias. El descuento real se recalcula al leer la reserva.
-                    if ($promoPrincipal === null || $porcentaje > (float)$promoPrincipal['descuentoPorcentaje']) {
-                        $promoPrincipal = $p;
-                    }
-                }
-                $descuentoTotal = min($descuentoTotal, 100);
+                $calculo = PromocionController::calcularDescuento($promos);
+                $descuentoTotal = $calculo['descuentoTotal'];
+                $promoPrincipal = $calculo['promoPrincipal'];
 
                 $idPromocionAplicada = $promoPrincipal ? (int)$promoPrincipal['idPromocion'] : null;
-                $precioTotal = (float)$vuelo['precioVuelo'] * $cantPasajeros * (1 - $descuentoTotal / 100);
+                $precioTotal = round((float)$vuelo['precioVuelo'] * $cantPasajeros * (1 - $descuentoTotal / 100), 2);
 
                 $stmt = mysqli_prepare($this->conexion,
                     "INSERT INTO reserva (idUsuario, idVuelo, cantPasajeros, precioTotal, estadoReserva, idPromocion)
