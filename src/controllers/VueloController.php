@@ -341,32 +341,21 @@ class VueloController {
         $result = mysqli_stmt_get_result($stmt);
         $filas = [];
         while ($row = mysqli_fetch_assoc($result)) {
-            // Calcular promos aplicables para este vuelo
+            // Calcular promos aplicables para este vuelo (descuento compuesto, tope 80%)
             $promos = $this->promoCtrl->obtenerPromosAplicables(
                 (int)$row['idVuelo'],
                 (int)$row['idAerolinea'],
                 $row['codigoOrigen'] ?? '',
                 $row['codigoDestino'] ?? ''
             );
-            
-            $descuentoTotal = 0;
-            $promosNombres = [];
-            foreach ($promos as $p) {
-                if ($p['acumulable']) {
-                    $descuentoTotal += (float)$p['descuentoPorcentaje'];
-                    $promosNombres[] = $p['nombre'] . ' (-' . $p['descuentoPorcentaje'] . '%)';
-                } else {
-                    $descuentoTotal = (float)$p['descuentoPorcentaje'];
-                    $promosNombres = [$p['nombre'] . ' (-' . $p['descuentoPorcentaje'] . '%)'];
-                    break;
-                }
-            }
-            $descuentoTotal = min($descuentoTotal, 100);
-            
+
+            $calculo = PromocionController::calcularDescuento($promos);
+            $descuentoTotal = $calculo['descuentoTotal'];
+
             $row['promo_descuento_total'] = $descuentoTotal;
-            $row['promo_nombres'] = $promosNombres;
+            $row['promo_nombres'] = $calculo['promosNombres'];
             $row['precio_original'] = (float)$row['precioVuelo'];
-            $row['precio_con_descuento'] = $row['precio_original'] * (1 - $descuentoTotal / 100);
+            $row['precio_con_descuento'] = round($row['precio_original'] * (1 - $descuentoTotal / 100), 2);
             
             $filas[] = $row;
         }

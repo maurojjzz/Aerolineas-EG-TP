@@ -6,6 +6,8 @@ require_once __DIR__ . '/../services/EmailService.php';
 
 class PromocionController {
 
+    public const MAX_DESCUENTO_PORCENTAJE = 80.0;
+
     private $conexion;
 
     public function __construct($conexion) {
@@ -62,8 +64,8 @@ class PromocionController {
             redirect('index.php?pagina=promociones');
         }
 
-        if ($descuentoPorcentaje > 100) {
-            flash_set('error', 'El descuento no puede superar el 100%.');
+        if ($descuentoPorcentaje > self::MAX_DESCUENTO_PORCENTAJE) {
+            flash_set('error', 'El descuento no puede superar el ' . (int)self::MAX_DESCUENTO_PORCENTAJE . '%.');
             redirect('index.php?pagina=promociones');
         }
 
@@ -349,9 +351,9 @@ class PromocionController {
         return $filas;
     }
 
-    // ── Obtener la promoción aplicable de mayor prioridad ─────────────────────
-    // reserva.idPromocion es una FK INT, por lo que cada reserva registra una
-    // sola promoción: 1=vuelo, 2=ruta, 3=aerolinea.
+    // ── Obtener todas las promociones aplicables ordenadas por prioridad ───────
+    // Prioridad: 1=vuelo, 2=ruta, 3=aerolinea. Luego calcularDescuento() aplica
+    // el criterio compuesto con tope máximo (MAX_DESCUENTO_PORCENTAJE).
     public function obtenerPromosAplicables(int $idVuelo, int $idAerolinea, string $codigoOrigen, string $codigoDestino): array {
         $stmt = mysqli_prepare($this->conexion,
             "SELECT p.idPromocion, p.nombre, p.descuentoPorcentaje, p.acumulable, p.idVuelo, p.codigoOrigen, p.codigoDestino,
@@ -370,8 +372,7 @@ class PromocionController {
                    OR (p.idVuelo IS NULL AND p.codigoOrigen = ? AND p.codigoDestino = ?)
                    OR (p.idVuelo IS NULL AND p.codigoOrigen IS NULL AND p.codigoDestino IS NULL)
                )
-             ORDER BY prioridad ASC, p.fechaCreacion DESC, p.idPromocion DESC
-             LIMIT 1");
+             ORDER BY prioridad ASC, p.fechaCreacion DESC, p.idPromocion DESC");
         mysqli_stmt_bind_param($stmt, 'iiss', $idAerolinea, $idVuelo, $codigoOrigen, $codigoDestino);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
@@ -379,6 +380,62 @@ class PromocionController {
         while ($row = mysqli_fetch_assoc($result)) $filas[] = $row;
         mysqli_stmt_close($stmt);
         return $filas;
+    }
+
+    /**
+     * Calcula el descuento compuesto (sucesivo) para una lista de promociones
+     * ordenadas por prioridad, respetando el flag acumulable y un tope máximo
+     * de MAX_DESCUENTO_PORCENTAJE (80%) para evitar pasajes gratuitos.
+     */
+    public static function calcularDescuento(array $promos): array {
+        $factor = 1.0;
+        $promosAplicadas = [];
+        $promosNombres = [];
+        $promoPrincipal = null;
+
+        foreach ($promos as $p) {
+            $porcentaje = (float)($p['descuentoPorcentaje'] ?? 0);
+            if ($porcentaje <= 0) {
+                continue;
+            }
+
+            $porcentaje = min($porcentaje, self::MAX_DESCUENTO_PORCENTAJE);
+            $esAcumulable = !empty($p['acumulable']);
+
+            if (!$esAcumulable) {
+                // Si es la promo de mayor prioridad (no se aplicó ninguna antes),
+                // bloquea el resto y se aplica de forma exclusiva.
+                if (empty($promosAplicadas)) {
+                    $factor = 1.0 - ($porcentaje / 100.0);
+                    $promosAplicadas = [$p];
+                    $promosNombres = [$p['nombre'] . ' (-' . $porcentaje . '%)'];
+                    $promoPrincipal = $p;
+                    break;
+                }
+                // Si ya hay acumulables de mayor prioridad, una no acumulable no se suma.
+                continue;
+            }
+
+            $factor *= (1.0 - ($porcentaje / 100.0));
+            $promosAplicadas[] = $p;
+            $promosNombres[] = $p['nombre'] . ' (-' . $porcentaje . '%)';
+
+            // reserva.idPromocion es un INT con FK: guardamos la promo de mayor
+            // descuento individual aunque el precio acumule varias.
+            if ($promoPrincipal === null || $porcentaje > (float)$promoPrincipal['descuentoPorcentaje']) {
+                $promoPrincipal = $p;
+            }
+        }
+
+        $descuentoTotal = round((1.0 - $factor) * 100.0, 2);
+        $descuentoTotal = min(max(0.0, $descuentoTotal), self::MAX_DESCUENTO_PORCENTAJE);
+
+        return [
+            'descuentoTotal'  => $descuentoTotal,
+            'promosAplicadas' => $promosAplicadas,
+            'promosNombres'   => $promosNombres,
+            'promoPrincipal'  => $promoPrincipal,
+        ];
     }
 
     // ── CEO: obtener una promo propia por id ──────────────────────────────────
@@ -607,8 +664,8 @@ class PromocionController {
             redirect('index.php?pagina=promociones');
         }
 
-        if ($descuentoPorcentaje > 100) {
-            flash_set('error', 'El descuento no puede superar el 100%.');
+        if ($descuentoPorcentaje > self::MAX_DESCUENTO_PORCENTAJE) {
+            flash_set('error', 'El descuento no puede superar el ' . (int)self::MAX_DESCUENTO_PORCENTAJE . '%.');
             redirect('index.php?pagina=promociones');
         }
 

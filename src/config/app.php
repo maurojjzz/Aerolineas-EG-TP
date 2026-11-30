@@ -77,18 +77,52 @@ function redirect(string $path): void {
     exit;
 }
 
+/**
+ * Resuelve la URL pública base desde la variable de entorno APP_URL o .env.
+ * Nunca usa $_SERVER['HTTP_HOST'] para evitar Host Header Injection en links
+ * de verificación y recuperación de contraseña.
+ */
+function resolverAppUrl(): string {
+    $candidato = getenv('APP_URL');
+
+    if ($candidato === false || trim((string)$candidato) === '') {
+        $envPath = __DIR__ . '/../../.env';
+        if (is_readable($envPath)) {
+            $env = parse_ini_file($envPath);
+            if (is_array($env) && isset($env['APP_URL'])) {
+                $candidato = (string)$env['APP_URL'];
+            }
+        }
+    }
+
+    $candidato = trim((string)$candidato);
+
+    if ($candidato !== '' && filter_var($candidato, FILTER_VALIDATE_URL)) {
+        $esquema = strtolower((string)parse_url($candidato, PHP_URL_SCHEME));
+        if ($esquema === 'http' || $esquema === 'https') {
+            return rtrim($candidato, '/');
+        }
+    }
+
+    if ($candidato !== '') {
+        error_log('APP_URL tiene un formato inválido; se usará el valor por defecto.');
+    } else {
+        error_log('APP_URL no está configurada en .env ni en el entorno; se usará el valor por defecto.');
+    }
+
+    return 'http://localhost:8000' . APP_BASE;
+}
+
+if (!defined('APP_URL')) {
+    define('APP_URL', resolverAppUrl());
+}
+
 function urlAbsoluta(string $path = ''): string {
-    // Detecta protocolo
-    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-
-    // Detecta host (con puerto si aplica)
-    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-
-    // Usa el APP_BASE que ya calculaste (con DOCUMENT_ROOT + __DIR__)
-    // para saber si estás en raíz o en /aerolinea
     $path = ltrim($path, '/');
-
-    return $scheme . '://' . $host . APP_BASE . '/' . $path;
+    if ($path === '') {
+        return APP_URL . '/';
+    }
+    return APP_URL . '/' . $path;
 }
 
 

@@ -77,7 +77,7 @@ foreach ($tramos as $tramo) {
     $diffMin    = max(0, (int)round(($llegadaTs - $salidaTs) / 60));
     $subtotal   = (float)$vueloResumen['precioVuelo'] * $pasajeros;
 
-    // Obtener TODAS las promos aplicables (stacking)
+    // Obtener promociones aplicables y calcular descuento compuesto (tope 80%)
     $promos = $promoCtrl->obtenerPromosAplicables(
         (int)$vueloResumen['idVuelo'],
         (int)$vueloResumen['idAerolinea'],
@@ -85,20 +85,11 @@ foreach ($tramos as $tramo) {
         $vueloResumen['codigoDestino'] ?? ''
     );
 
-    $descuentoTotal = 0;
-    $promosNombres = [];
-    foreach ($promos as $p) {
-        if ($p['acumulable']) {
-            $descuentoTotal += (float)$p['descuentoPorcentaje'];
-            $promosNombres[] = $p['nombre'] . ' (-' . $p['descuentoPorcentaje'] . '%)';
-        } else {
-            $descuentoTotal = (float)$p['descuentoPorcentaje'];
-            $promosNombres = [$p['nombre'] . ' (-' . $p['descuentoPorcentaje'] . '%)'];
-            break;
-        }
-    }
-    $descuentoTotal = min($descuentoTotal, 100);
-    $subtotalConDescuento = $subtotal * (1 - $descuentoTotal / 100);
+    $calculo = PromocionController::calcularDescuento($promos);
+    $descuentoTotal = $calculo['descuentoTotal'];
+    $promosAplicadas = $calculo['promosAplicadas'];
+    $promosNombres = $calculo['promosNombres'];
+    $subtotalConDescuento = round($subtotal * (1 - $descuentoTotal / 100), 2);
     $precioTotal += $subtotalConDescuento;
 
     $tramosData[] = [
@@ -111,9 +102,9 @@ foreach ($tramos as $tramo) {
         'duracion'         => intdiv($diffMin, 60) . 'h ' . str_pad((string)($diffMin % 60), 2, '0', STR_PAD_LEFT) . 'm',
         'subtotal'         => $subtotalConDescuento,
         'precioBase'       => $subtotal,
-        'promocion'        => !empty($promos) ? $promos[0] : null,
+        'promocion'        => $calculo['promoPrincipal'],
         'descuentoPct'     => $descuentoTotal,
-        'promos_aplicadas' => $promos,
+        'promos_aplicadas' => $promosAplicadas,
         'promos_nombres'   => $promosNombres,
     ];
 }
