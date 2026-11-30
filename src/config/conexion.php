@@ -10,8 +10,9 @@
     $usuario = getenv('DB_USER') ?: ($env['DB_USER'] ?? '');
     $password = getenv('DB_PASSWORD') ?: ($env['DB_PASSWORD'] ?? '');
     $baseDatos = getenv('DB_NAME') ?: ($env['DB_NAME'] ?? '');
+    $port = (int)(getenv('DB_PORT') ?: ($env['DB_PORT'] ?? 3306));
 
-    $link = mysqli_connect($host, $usuario, $password, $baseDatos);
+    $link = mysqli_connect($host, $usuario, $password, $baseDatos, $port);
 
     if (!$link) {
         // El detalle técnico queda en el log del servidor, nunca en la respuesta.
