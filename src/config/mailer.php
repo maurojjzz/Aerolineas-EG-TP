@@ -8,18 +8,19 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
 /**
- * Lee la configuración de correo desde el .env y deja que las variables de
- * entorno reales tengan prioridad (útil para pruebas locales sin tocar el .env).
+ * Lee la configuración de correo desde el .env (si existe) y deja que las
+ * variables de entorno reales tengan prioridad (Docker, Render, pruebas locales).
  */
 function configuracionCorreo(): array {
     $envPath = __DIR__ . '/../../.env';
-    $env = is_readable($envPath) ? parse_ini_file($envPath) : false;
+    $env = is_readable($envPath) ? parse_ini_file($envPath) : [];
 
     if (!is_array($env)) {
-        throw new Exception('No se pudo leer el archivo .env para configurar el correo.');
+        $env = [];
     }
 
     $claves = [
+        'BREVO_API_KEY',
         'MAIL_HOST', 'MAIL_USER', 'MAIL_PASS', 'MAIL_PORT',
         'MAIL_FROM', 'MAIL_FROM_NAME', 'MAIL_ENCRYPTION', 'MAIL_TIMEOUT',
         'MAIL_REPLY_TO', 'MAIL_CONTACT_TO', 'MAIL_HOSTNAME',
@@ -35,6 +36,95 @@ function configuracionCorreo(): array {
     }
 
     return $env;
+}
+
+/**
+ * Envía un correo por la API HTTPS de Brevo (puerto 443).
+ * Se usa automáticamente cuando BREVO_API_KEY está configurada (ej. Render Free,
+ * que bloquea puertos SMTP salientes 25/465/587).
+ */
+function enviarPorBrevoApi(
+    array $destinatarios,
+    string $asunto,
+    string $cuerpoHtml,
+    string $cuerpoTexto,
+    ?string $responderA = null
+): void {
+    $env = configuracionCorreo();
+
+    $apiKey = trim((string)($env['BREVO_API_KEY'] ?? ''));
+    if ($apiKey === '') {
+        throw new Exception('Falta la configuración BREVO_API_KEY.');
+    }
+
+    $remitente = trim((string)($env['MAIL_FROM'] ?? ''));
+    if ($remitente === '' || !filter_var($remitente, FILTER_VALIDATE_EMAIL)) {
+        throw new Exception('Falta la configuración MAIL_FROM válida para enviar con Brevo.');
+    }
+
+    $nombreRemitente = trim((string)($env['MAIL_FROM_NAME'] ?? '')) ?: 'Volaré';
+    $timeout = isset($env['MAIL_TIMEOUT']) ? max(1, (int)$env['MAIL_TIMEOUT']) : 10;
+
+    $payload = [
+        'sender' => [
+            'name'  => $nombreRemitente,
+            'email' => $remitente,
+        ],
+        'to' => array_map(
+            static fn(string $dir): array => ['email' => $dir],
+            $destinatarios
+        ),
+        'subject'     => $asunto,
+        'htmlContent' => $cuerpoHtml,
+        'textContent' => $cuerpoTexto !== '' ? $cuerpoTexto : $asunto,
+    ];
+
+    $replyTo = ($responderA !== null && filter_var($responderA, FILTER_VALIDATE_EMAIL))
+        ? $responderA
+        : trim((string)($env['MAIL_REPLY_TO'] ?? ''));
+
+    if ($replyTo !== '' && filter_var($replyTo, FILTER_VALIDATE_EMAIL)) {
+        $payload['replyTo'] = ['email' => $replyTo];
+    }
+
+    $jsonPayload = json_encode($payload, JSON_UNESCAPED_UNICODE);
+    if ($jsonPayload === false) {
+        throw new Exception('No se pudo serializar el correo para Brevo API.');
+    }
+
+    if (!function_exists('curl_init')) {
+        throw new Exception('La extensión cURL de PHP no está disponible para enviar por Brevo API.');
+    }
+
+    $ch = curl_init('https://api.brevo.com/v3/smtp/email');
+    curl_setopt_array($ch, [
+        CURLOPT_POST           => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT        => $timeout,
+        CURLOPT_HTTPHEADER     => [
+            'accept: application/json',
+            'content-type: application/json',
+            'api-key: ' . $apiKey,
+        ],
+        CURLOPT_POSTFIELDS     => $jsonPayload,
+    ]);
+
+    $respuesta = curl_exec($ch);
+    $curlError = curl_error($ch);
+    $httpCode  = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    if ($respuesta === false) {
+        throw new Exception('Error de red al conectar con Brevo API: ' . $curlError);
+    }
+
+    if ($httpCode < 200 || $httpCode >= 300) {
+        $detalle = is_string($respuesta) ? trim($respuesta) : '';
+        if (strlen($detalle) > 300) {
+            $detalle = substr($detalle, 0, 300) . '...';
+        }
+        throw new Exception("Brevo API respondió HTTP {$httpCode}" . ($detalle !== '' ? ": {$detalle}" : ''));
+    }
 }
 
 function crearMailer(): PHPMailer {

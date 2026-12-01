@@ -426,8 +426,6 @@ class EmailService {
         $mail = null;
 
         try {
-            $mail = crearMailer();
-
             $destinatarios = array_values(array_filter(
                 array_map('trim', explode(',', $destinatario)),
                 static fn(string $direccion): bool => $direccion !== ''
@@ -456,23 +454,34 @@ class EmailService {
                 throw new Exception('Ningún destinatario tiene un correo electrónico válido.');
             }
 
-            foreach ($validos as $direccion) {
-                $mail->addAddress($direccion);
-            }
+            $altBody = trim(strip_tags($cuerpo));
+            $envCorreo = configuracionCorreo();
+            $usaBrevo = trim((string)($envCorreo['BREVO_API_KEY'] ?? '')) !== '';
 
-            if ($responderA !== null && filter_var($responderA, FILTER_VALIDATE_EMAIL)) {
-                $mail->clearReplyTos();
-                $mail->addReplyTo($responderA);
-            }
+            if ($usaBrevo) {
+                enviarPorBrevoApi($validos, $asunto, $cuerpo, $altBody, $responderA);
+            } else {
+                $mail = crearMailer();
 
-            $mail->Subject = $asunto;
-            $mail->isHTML(true);
-            $mail->Body    = $cuerpo;
-            $mail->AltBody = trim(strip_tags($cuerpo));
-            $mail->send();
+                foreach ($validos as $direccion) {
+                    $mail->addAddress($direccion);
+                }
+
+                if ($responderA !== null && filter_var($responderA, FILTER_VALIDATE_EMAIL)) {
+                    $mail->clearReplyTos();
+                    $mail->addReplyTo($responderA);
+                }
+
+                $mail->Subject = $asunto;
+                $mail->isHTML(true);
+                $mail->Body    = $cuerpo;
+                $mail->AltBody = $altBody;
+                $mail->send();
+            }
 
             // Diagnóstico: dejamos constancia del envío sin exponer la casilla completa.
-            error_log('Correo enviado: "' . $asunto . '" a ' . self::mascararCorreo(implode(',', $validos)) . '.');
+            $transporte = $usaBrevo ? 'Brevo API' : 'SMTP';
+            error_log('Correo enviado (' . $transporte . '): "' . $asunto . '" a ' . self::mascararCorreo(implode(',', $validos)) . '.');
 
             return true;
         } catch (Throwable $e) {
