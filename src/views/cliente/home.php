@@ -67,6 +67,8 @@ $badgeReserva = static function (string $estado): array {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Mi Panel — Volaré</title>
+        <link rel="icon" href="<?= url('favicon.ico') ?>" sizes="any">
+        <link rel="icon" href="<?= url('public/img/aerologo.webp') ?>" type="image/webp">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
         <link rel="stylesheet" href="<?= url('public/css/layout/homeCliente.css') ?>">

@@ -96,7 +96,8 @@ function badgeVigenciaPromo(array $p): string {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestión de Promociones — Panel de CEO — Volaré</title>
-
+    <link rel="icon" href="<?= url('favicon.ico') ?>" sizes="any">
+    <link rel="icon" href="<?= url('public/img/aerologo.webp') ?>" type="image/webp">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
@@ -190,7 +191,6 @@ function badgeVigenciaPromo(array $p): string {
           
                 <nav class="breadcrumbCont" aria-label="breadcrumb">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="<?= url('index.php?pagina=ceo') ?>">Mi Aerolínea</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Promociones</li>
                     </ol>
                 </nav>
@@ -644,7 +644,7 @@ function badgeVigenciaPromo(array $p): string {
                                     <h2 class="modal-title fw-bold h5" id="modalCrearPromocionLabel">Crear Nueva Promoción</h2>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                                 </div>
-                                <p class="small text-secondary mb-2">Los campos con <span class="text-danger" aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> son obligatorios.</p>
+                                <p class="small text-secondary mx-2">Los campos con <span class="text-danger" aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> son obligatorios.</p>
                                 <div class="modal-body d-flex flex-column gap-3">
                                     <!-- Selector de alcance -->
                                     <div class="p-3 rounded-3" style="background:#f8f9fa;">
