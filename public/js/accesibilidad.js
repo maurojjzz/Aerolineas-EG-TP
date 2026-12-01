@@ -48,26 +48,10 @@
             });
         });
     }
-
-    function titularImagenes() {
-        document.querySelectorAll("img").forEach(titularImagen);
-        var observador = new MutationObserver(function (mutaciones) {
-            mutaciones.forEach(function (mutacion) {
-                mutacion.addedNodes.forEach(function (nodo) {
-                    if (nodo.nodeType !== Node.ELEMENT_NODE) return;
-                    if (nodo.tagName === "IMG") titularImagen(nodo);
-                    var imagenes = nodo.querySelectorAll("img");
-                    imagenes.forEach(titularImagen);
-                });
-            });
-        });
-        observador.observe(document.body, { childList: true, subtree: true });
-    }
-
+    
     function iniciar() {
         observarCampos();
         enfocarPrimerError();
-        titularImagenes();
     }
 
     if (document.readyState === "loading") {

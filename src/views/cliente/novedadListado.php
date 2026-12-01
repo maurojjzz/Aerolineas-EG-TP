@@ -22,6 +22,8 @@ if (!in_array($tabActual, ['novedades', 'promociones'], true)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Novedades y Promociones — Volaré</title>
+    <link rel="icon" href="<?= url('favicon.ico') ?>" sizes="any">
+    <link rel="icon" href="<?= url('public/img/aerologo.webp') ?>" type="image/webp">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="<?= url('public/css/layout/homeCliente.css') ?>">
     <link rel="stylesheet" href="<?= url('public/css/layout/header.css') ?>">
@@ -36,13 +38,9 @@ if (!in_array($tabActual, ['novedades', 'promociones'], true)) {
     <!-- Header principal compartido del cliente -->
     <?php require __DIR__ . '/../layouts/header.php'; ?>
 
-    <main id="contenido" tabindex="-1" class="container pb-5">
-    <?php $migas = [['label' => 'Novedades y promociones']]; require __DIR__ . '/../components/breadcrumbCliente.php'; ?>
-
-        <div class="d-flex justify-content-start pt-3">
-            <a href="<?= url('index.php?pagina=inicio') ?>" class="text-decoration-none d-inline-flex align-items-center gap-1 text-muted">
-                <i class="bi bi-arrow-left"></i> Volver al inicio
-            </a>
+    <main id="contenido" tabindex="-1" class="container py-4">
+        <div class="mb-3">
+            <?php $migas = [['label' => 'Novedades y Promociones']]; require __DIR__ . '/../components/breadcrumbCliente.php'; ?>
         </div>
 
         <div class="titulo-cuadro text-center mb-4">

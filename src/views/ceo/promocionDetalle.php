@@ -50,7 +50,8 @@ $avisoEstado = match ($estado) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detalle de Promoción — Panel de CEO — Volaré</title>
-
+    <link rel="icon" href="<?= url('favicon.ico') ?>" sizes="any">
+    <link rel="icon" href="<?= url('public/img/aerologo.webp') ?>" type="image/webp">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?= url('public/css/admin.css') ?>">
     <link rel="stylesheet" href="<?= url('public/css/layout/headerAdmin.css') ?>">
@@ -78,7 +79,6 @@ $avisoEstado = match ($estado) {
 <div>
     <nav class="breadcrumbCont" aria-label="breadcrumb">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="<?= url('index.php?pagina=ceo') ?>">Mi Aerolínea</a></li>
             <li class="breadcrumb-item"><a href="<?= $volver ?>">Promociones</a></li>
             <li class="breadcrumb-item active" aria-current="page">Promoción: <?= htmlspecialchars($promo['codigo'] ?? 'Detalle') ?></li>
         </ol>

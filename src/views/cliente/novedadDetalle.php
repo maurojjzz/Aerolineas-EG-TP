@@ -24,6 +24,8 @@ if (!$novedad || $novedad['estado'] !== 'publicada') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($novedad['titulo']) ?> — Novedades — Volaré</title>
+    <link rel="icon" href="<?= url('favicon.ico') ?>" sizes="any">
+    <link rel="icon" href="<?= url('public/img/aerologo.webp') ?>" type="image/webp">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="<?= url('public/css/layout/homeCliente.css') ?>">
     <link rel="stylesheet" href="<?= url('public/css/layout/header.css') ?>">
@@ -36,20 +38,13 @@ if (!$novedad || $novedad['estado'] !== 'publicada') {
     <!-- Header compartido -->
     <?php require __DIR__ . '/../layouts/header.php'; ?>
 
-    <main id="contenido" tabindex="-1" class="container py-5">
+    <main id="contenido" tabindex="-1" class="container py-4">
+        <div class="mb-3">
+            <?php $migas = [['label' => 'Novedades y Promociones', 'href' => 'index.php?pagina=cliente-novedades'], ['label' => $novedad['titulo'] ?? 'Detalle']]; require __DIR__ . '/../components/breadcrumbCliente.php'; ?>
+        </div>
+
         <div class="row justify-content-center">
             <div class="col-lg-8">
-                
-                <?php $migas = [['label' => 'Novedades', 'href' => 'index.php?pagina=cliente-novedades'], ['label' => $novedad['titulo'] ?? 'Detalle']]; require __DIR__ . '/../components/breadcrumbCliente.php'; ?>
-                <!-- Botón volver -->
-                <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
-                    <a href="<?= url('index.php?pagina=cliente-novedades') ?>" class="text-decoration-none d-inline-flex align-items-center gap-1 text-muted">
-                        <i class="bi bi-arrow-left"></i> Volver a novedades
-                    </a>
-                    <a href="<?= url('index.php?pagina=inicio') ?>" class="text-decoration-none d-inline-flex align-items-center gap-1 text-muted">
-                        <i class="bi bi-house-door"></i> Volver al inicio
-                    </a>
-                </div>
 
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
                     <?php if (!empty($novedad['imagen'])): ?>

@@ -51,7 +51,8 @@ function urlPaginaVuelo(int $pag, ?int $porPagina = null): string {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Vuelos — Panel de CEO — Volaré</title>
-
+        <link rel="icon" href="<?= url('favicon.ico') ?>" sizes="any">
+        <link rel="icon" href="<?= url('public/img/aerologo.webp') ?>" type="image/webp">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
         
         <link rel="stylesheet" href="<?= url('public/css/admin.css') ?>?v=<?= time() ?>">
@@ -78,7 +79,6 @@ function urlPaginaVuelo(int $pag, ?int $porPagina = null): string {
                     <?php require __DIR__ . '/../components/alertToast.php';  ?>
                     <nav class="breadcrumbCont" aria-label="breadcrumb">
                         <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="<?= url('index.php?pagina=ceo') ?>">Mi Aerolínea</a></li>
                             <li class="breadcrumb-item active" aria-current="page">Vuelos</li>
                         </ol>
                     </nav>

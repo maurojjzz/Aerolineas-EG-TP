@@ -43,6 +43,8 @@ if ($modoEditar) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $modoEditar ? 'Editar Vuelo' : 'Crear Vuelo' ?> — Panel de CEO — Volaré</title>
+    <link rel="icon" href="<?= url('favicon.ico') ?>" sizes="any">
+    <link rel="icon" href="<?= url('public/img/aerologo.webp') ?>" type="image/webp">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?= url('public/css/admin.css') ?>">
     <link rel="stylesheet" href="<?= url('public/css/layout/headerAdmin.css') ?>">
@@ -61,12 +63,11 @@ if ($modoEditar) {
             <?php require __DIR__ . '/../layouts/headerAdmin.php'; ?>
         </header>
 
-        <main id="contenido" tabindex="-1" class="container-fluid d-flex flex-column gap-3 p-2 admin-content">
+        <main id="contenido" tabindex="-1" class="container-fluid d-flex flex-column gap-3 p-3 admin-content">
             <?php require __DIR__ . '/../components/alertToast.php'; ?>
 
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="<?= url('index.php?pagina=ceo') ?>">Mi Aerolínea</a></li>
                     <li class="breadcrumb-item"><a href="<?= url('index.php?pagina=vuelos') ?>">Vuelos</a></li>
                     <li class="breadcrumb-item active"><?= $modoEditar ? 'Editar Vuelo' : 'Crear Vuelo' ?></li>
                 </ol>
