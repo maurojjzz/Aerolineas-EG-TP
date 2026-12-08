@@ -221,8 +221,9 @@ function badgeEstadoPromoAdmin(string $estado): string {
                                         data-bs-title="Ver detalle"
                                         data-bs-trigger="hover"
                                         style="width: 24px; height: 24px;"
+                                        aria-label="Ver la promoción <?= htmlspecialchars($p['nombre']) ?>"
                                     >
-                                        <img src="<?= url('public/img/icons/readTabla.png') ?>" class="img-fluid" alt="ver promoción" style="width: 20px; height: 20px; object-fit: contain;">
+                                        <img src="<?= url('public/img/icons/readTabla.png') ?>" class="img-fluid" alt="" style="width: 20px; height: 20px; object-fit: contain;">
                                     </a>
 
                                     <!-- Aprobar / Denegar (SOLO SI ESTÁ PENDIENTE) -->
@@ -232,14 +233,16 @@ function badgeEstadoPromoAdmin(string $estado): string {
                                             data-id="<?= htmlspecialchars((string)$idPromo) ?>"
                                             data-nombre="<?= htmlspecialchars($p['nombre']) ?>"
                                             data-accion="aprobar"
-                                            data-bs-toggle="tooltip" data-bs-title="Aprobar" data-bs-trigger="hover">✓</button>
+                                            data-bs-toggle="tooltip" data-bs-title="Aprobar" data-bs-trigger="hover"
+                                            aria-label="Aprobar la promoción <?= htmlspecialchars($p['nombre']) ?>"><span aria-hidden="true"><span aria-hidden="true">✓</span></span></button>
                                         
                                         <button type="button"
                                             class="btn btn-sm btn-outline-danger py-0 px-2 btn-resolver-promo"
                                             data-id="<?= htmlspecialchars((string)$idPromo) ?>"
                                             data-nombre="<?= htmlspecialchars($p['nombre']) ?>"
                                             data-accion="denegar"
-                                            data-bs-toggle="tooltip" data-bs-title="Denegar" data-bs-trigger="hover">✕</button>
+                                            data-bs-toggle="tooltip" data-bs-title="Denegar" data-bs-trigger="hover"
+                                            aria-label="Denegar la promoción <?= htmlspecialchars($p['nombre']) ?>"><span aria-hidden="true">✕</span></button>
                                     <?php endif; ?>
                                 </div>
                             </td>

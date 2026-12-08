@@ -173,7 +173,7 @@ $urlReservas = static function (int $pagina) use ($id): string {
                 <p class="d-flex flex-row align-items-center justify-content-between fw-semibold m-0 mb-2">
                     Estado de la cuenta
                     <span class="badge p-1 px-2 text-bg-<?= $u['activo'] ? 'success' : 'secondary' ?>">
-                        <?= $u['activo'] ? '● Activo' : '● Inactivo' ?>
+                        <?= $u['activo'] ? '<span aria-hidden="true">●</span> Activo' : '<span aria-hidden="true">●</span> Inactivo' ?>
                     </span>
                 </p>
                 <div class="d-flex flex-column justify-content-evenly gap-2 h-100">
@@ -374,7 +374,7 @@ $urlReservas = static function (int $pagina) use ($id): string {
                                                 <?php if ($descuentoMostrado > 0): ?>
                                                     <div class="mt-1">
                                                         <span class="badge bg-success" style="font-size:0.65rem;">
-                                                            🎉 -<?= number_format($descuentoMostrado, 2, ',', '.') ?>%
+                                                            <span aria-hidden="true">🎉</span> -<?= number_format($descuentoMostrado, 2, ',', '.') ?>%
                                                         </span>
                                                     </div>
                                                 <?php endif; ?>

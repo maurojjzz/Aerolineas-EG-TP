@@ -66,8 +66,9 @@ if (!function_exists('repResumen')) {
      * @param array $filas    filas con un valor por columna (string o repBarra())
      */
     function repTablaMini(string $titulo, array $columnas, array $filas, string $vacio = 'Sin datos para el período.'): void { ?>
-        <div class="rep-analisis-card">
-            <h3 class="rep-analisis-titulo"><?= htmlspecialchars($titulo) ?></h3>
+        <?php $idTitulo = 'rep-analisis-' . substr(md5($titulo), 0, 8); ?>
+        <div class="rep-analisis-card" role="region" tabindex="0" aria-labelledby="<?= $idTitulo ?>">
+            <h2 class="rep-analisis-titulo" id="<?= $idTitulo ?>"><?= htmlspecialchars($titulo) ?></h2>
             <?php if (empty($filas)): ?>
                 <p class="rep-analisis-vacio"><?= htmlspecialchars($vacio) ?></p>
             <?php else: ?>

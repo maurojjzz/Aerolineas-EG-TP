@@ -182,7 +182,7 @@ foreach ($tramos as $tramo) {
             <div class="bg-white rounded-4 shadow p-4">
 
                 <div class="d-flex align-items-center gap-2 mb-3">
-                    <span style="font-size:1.3rem;">👤</span>
+                    <span style="font-size:1.3rem;"><span aria-hidden="true">👤</span></span>
                     <h2 class="h4 fw-bold m-0 fs-5">Datos del pasajero</h2>
                 </div>
 
@@ -231,7 +231,7 @@ foreach ($tramos as $tramo) {
                 </div>
 
                 <div class="mt-3 p-3 rounded-3" style="background:#f0f4ff;font-size:0.82rem;color:#444;">
-                    🔒 Tus datos están protegidos y serán utilizados únicamente para esta reserva.
+                    <span aria-hidden="true">🔒</span> Tus datos están protegidos y serán utilizados únicamente para esta reserva.
                 </div>
 
             </div>
@@ -328,19 +328,19 @@ foreach ($tramos as $tramo) {
                         <!-- Detalles -->
                         <div class="d-flex flex-column gap-2 mb-3" style="font-size:0.85rem;">
                             <div class="d-flex justify-content-between">
-                                <span class="text-muted">📅 Fecha de salida</span>
+                                <span class="text-muted"><span aria-hidden="true">📅</span> Fecha de salida</span>
                                 <span><?= $tramo['fechaSalida'] ?> · <?= $tramo['horaSalida'] ?></span>
                             </div>
                             <div class="d-flex justify-content-between">
-                                <span class="text-muted">📅 Fecha de llegada</span>
+                                <span class="text-muted"><span aria-hidden="true">📅</span> Fecha de llegada</span>
                                 <span><?= $tramo['fechaLlegada'] ?> · <?= $tramo['horaLlegada'] ?></span>
                             </div>
                             <div class="d-flex justify-content-between">
-                                <span class="text-muted">⏱ Duración</span>
+                                <span class="text-muted"><span aria-hidden="true">⏱</span> Duración</span>
                                 <span><?= $tramo['duracion'] ?></span>
                             </div>
                             <div class="d-flex justify-content-between">
-                                <span class="text-muted">👥 Pasajeros</span>
+                                <span class="text-muted"><span aria-hidden="true">👥</span> Pasajeros</span>
                                 <span class="js-pasajeros-label"><?= $pasajeros ?> pasajero<?= $pasajeros !== 1 ? 's' : '' ?></span>
                             </div>
                         </div>
@@ -355,7 +355,7 @@ foreach ($tramos as $tramo) {
                             </div>
                             <?php if (!empty($tramo['promos_aplicadas'])): ?>
                                 <div class="mb-2">
-                                    <span class="badge bg-success me-1">🎉 -<?= (float)$tramo['descuentoPct'] ?>%</span>
+                                    <span class="badge bg-success me-1"><span aria-hidden="true">🎉</span> -<?= (float)$tramo['descuentoPct'] ?>%</span>
                                     <?php if (count($tramo['promos_nombres']) > 1): ?>
                                         <span class="text-muted small" title="<?= htmlspecialchars(implode(' + ', $tramo['promos_nombres'])) ?>">
                                             <?= count($tramo['promos_nombres']) ?> promos

@@ -185,14 +185,14 @@ function urlPaginaVuelo(int $pag, ?int $porPagina = null): string {
                                                         aria-expanded="false"
                                                         aria-label="Mostrar detalles del vuelo <?= htmlspecialchars($v['origenVuelo'] . ' a ' . $v['destinoVuelo']) ?>">
                                                     <img src="<?= url('public/img/icons/placeholdersCards/avion.png') ?>"
-                                                        style="width:16px;height:16px;object-fit:contain;opacity:0.5;" alt="Icono de avión">
+                                                        style="width:16px;height:16px;object-fit:contain;opacity:0.5;" alt="">
                                                     <span class="fw-medium"><?= htmlspecialchars($v['origenVuelo']) ?></span>
                                                 </button>
                                             </td>
                                             <td>
                                                 <div class="d-flex align-items-center gap-2">
                                                     <img src="<?= url('public/img/icons/placeholdersCards/avion.png') ?>"
-                                                        style="width:16px;height:16px;object-fit:contain;opacity:0.5;" alt="Icono de avión">
+                                                        style="width:16px;height:16px;object-fit:contain;opacity:0.5;" alt="">
                                                     <span class="fw-medium"><?= htmlspecialchars($v['destinoVuelo']) ?></span>
                                                 </div>
                                             </td>
@@ -218,7 +218,7 @@ function urlPaginaVuelo(int $pag, ?int $porPagina = null): string {
                                                     <a href="<?= url('index.php?pagina=vuelo&id=' . $v['idVuelo']) ?>"
                                                     class="p-0 bg-transparent border-0"
                                                     title="Editar vuelo"
-                                                    aria-label="Editar el vuelo">
+                                                    aria-label="Editar el vuelo <?= htmlspecialchars($v['origenVuelo'] . ' a ' . $v['destinoVuelo'] . ' del ' . date('d/m/Y H:i', strtotime($v['fechaHoraSalidaVuelo']))) ?>">
                                                         <img src="<?= url('public/img/icons/lapiz-editar.png') ?>"
                                                             class="img-fluid btn-tabla" alt="">
                                                     </a>
@@ -227,7 +227,7 @@ function urlPaginaVuelo(int $pag, ?int $porPagina = null): string {
                                                             data-id="<?= $v['idVuelo'] ?>"
                                                             data-ruta="<?= htmlspecialchars($v['origenVuelo'] . ' → ' .$v['destinoVuelo']) ?>"
                                                             title="Eliminar vuelo"
-                                                            aria-label="Eliminar vuelo">
+                                                            aria-label="Eliminar el vuelo <?= htmlspecialchars($v['origenVuelo'] . ' a ' . $v['destinoVuelo'] . ' del ' . date('d/m/Y H:i', strtotime($v['fechaHoraSalidaVuelo']))) ?>">
                                                         <img src="<?= url('public/img/icons/trash.png') ?>"
                                                             class="img-fluid btn-tabla" alt="">
                                                     </button>

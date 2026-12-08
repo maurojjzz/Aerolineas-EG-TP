@@ -66,7 +66,7 @@ $esEdicion = !empty($novedad);
                                         aria-pressed="<?= $isSelected ? 'true' : 'false' ?>"
                                         onclick="seleccionarPreset('<?= $rutaImagen ?>', this)"
                                         tabindex="0">
-                                    <img src="<?= $rutaImagen ?>" class="card-img-top rounded-top" alt="Imagen predefinida <?= $i ?>" style="height: 70px; object-fit: cover;">
+                                    <img src="<?= $rutaImagen ?>" class="card-img-top rounded-top" alt="" style="height: 70px; object-fit: cover;">
                                     <span class="card-body p-1 text-center d-block">
                                         <small class="text-muted" style="font-size: 0.75rem;">Imagen <?= $i ?></small>
                                     </span>

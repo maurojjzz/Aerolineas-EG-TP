@@ -338,7 +338,7 @@ $textoVacio = !$esIdaVuelta
                     <img
                         class="img-fluid filtro-toggle-icon"
                         src="<?= url('public/img/icons/filtrar.png') ?>"
-                        alt="Icono de filtro"
+                        alt=""
                         style="width:22px;height:22px;"
                     >
                 </button>
@@ -563,7 +563,7 @@ $textoVacio = !$esIdaVuelta
                                         <!-- Badge de descuento -->
                                         <div class="mb-1">
                                             <span class="badge bg-success fs-6 px-3 py-1">
-                                                🎉 -<?= number_format($v['promo_descuento_total'], 2) ?>%
+                                                <span aria-hidden="true">🎉</span> -<?= number_format($v['promo_descuento_total'], 2) ?>%
                                             </span>
                                             <?php if (!empty($v['promo_nombres']) && count($v['promo_nombres']) > 1): ?>
                                                 <div class="text-muted small mt-1" title="<?= htmlspecialchars(implode(' + ', $v['promo_nombres'])) ?>">
@@ -592,7 +592,7 @@ $textoVacio = !$esIdaVuelta
                                     <?php elseif (estaLogueado() && rolActual() === 'cliente'): ?>
                                         <a href="<?= urlSeleccionarVuelo($v, $paso, $esIdaVuelta, $idVueloIda, $pasajeros) ?>"
                                         class="btn btn-primary btn-sm mt-2 px-4">
-                                            <?= $textoBoton ?>
+                                            <?= $textoBoton ?><span class="visually-hidden">: vuelo <?= htmlspecialchars($v['origenVuelo'] . ' a ' . $v['destinoVuelo'] . ', ' . date('d/m/Y H:i', strtotime($v['fechaHoraSalidaVuelo']))) ?></span>
                                         </a>
                                     <?php elseif (!estaLogueado()): ?>
                                         <?php
@@ -603,7 +603,7 @@ $textoVacio = !$esIdaVuelta
                                         ?>
                                         <a href="<?= url('index.php?pagina=login&redirect=' . urlencode($rutaRelativaReserva)) ?>"
                                         class="btn btn-outline-primary btn-sm mt-2 px-4">
-                                            Iniciar sesión para reservar
+                                            Iniciar sesión para reservar<span class="visually-hidden">: vuelo <?= htmlspecialchars($v['origenVuelo'] . ' a ' . $v['destinoVuelo'] . ', ' . date('d/m/Y H:i', strtotime($v['fechaHoraSalidaVuelo']))) ?></span>
                                         </a>
                                     <?php else: ?>
                                         <span class="badge bg-secondary mt-2">Solo clientes</span>

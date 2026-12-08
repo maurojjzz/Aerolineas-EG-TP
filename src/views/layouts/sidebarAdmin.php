@@ -6,9 +6,9 @@ require_once __DIR__ . '/../components/adminNavLinks.php';
 <nav class="d-flex flex-column align-items-center m-0 ctm-sidebar" id="sidebarAdmin" aria-label="Menú lateral de administración">
 
     <div class="d-flex flex-column align-items-center justify-content-center gap-2 py-3 px-3 custom-logo">
-        <a class="navbar-brand logoLink d-flex flex-column align-items-center text-center" href="<?= url('index.php?pagina=inicio') ?>">
-            <img src="<?= url('public/img/aerologo.webp') ?>" alt="Logo de Volaré" class="logo-sidebar">
-            <span class="h6 d-block mb-0 mt-2 text-white">Volaré</span>
+        <a class="navbar-brand logoLink d-flex flex-column align-items-center text-center" href="<?= url('index.php?pagina=inicio') ?>" aria-label="Volaré, ir al inicio">
+            <img src="<?= url('public/img/aerologo.webp') ?>" alt="" class="logo-sidebar">
+            <span class="h6 d-block mb-0 mt-2 text-white" aria-hidden="true">Volaré</span>
         </a>
     </div>
 
@@ -24,8 +24,7 @@ require_once __DIR__ . '/../components/adminNavLinks.php';
                 <?= $navLink['activo'] ? 'aria-current="page"' : '' ?>
             >
                 <img src="<?= url('public/img/icons/' . $navLink['icon']) ?>"
-                    alt="Icono de <?= htmlspecialchars($navLink['label']) ?>"
-                    title="<?= htmlspecialchars($navLink['label']) ?>"
+                    alt=""
                     class="iconos-sidebar">
                 <span><?= htmlspecialchars($navLink['label']) ?></span>
             </a>
@@ -39,7 +38,7 @@ require_once __DIR__ . '/../components/adminNavLinks.php';
                 data-bs-title="Cerrar Sesión"
                 data-bs-trigger="hover"
             >
-                <img src="<?= url('public/img/icons/cerrar-sesion.png') ?>" alt="Icono de salida" title="Cerrar sesión" class="iconos-sidebar">
+                <img src="<?= url('public/img/icons/cerrar-sesion.png') ?>" alt="" class="iconos-sidebar">
                 <span>Cerrar Sesión</span>
             </a>
         </li>

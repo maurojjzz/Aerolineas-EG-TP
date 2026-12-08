@@ -295,11 +295,12 @@ if ($diff > 0) {
                                         data-bs-title="Ver Aerolínea"
                                         data-bs-trigger="hover"
                                         data-id="<?= $aero['idAerolinea'] ?>"
+                                        aria-label="Ver la aerolínea <?= htmlspecialchars($aero['nombreAerolinea']) ?>"
                                     >
                                         <img
                                             src="<?= url('public/img/icons/readTabla.png') ?>"
                                             class= "img-fluid btn-tabla"
-                                            alt="icono ver aerolinea"
+                                            alt=""
                                         >
                                     </a>
                                     <a 
@@ -311,12 +312,12 @@ if ($diff > 0) {
                                         data-bs-title="Editar Aerolínea"
                                         data-bs-trigger="hover"
                                         data-id="<?= $aero['idAerolinea'] ?>"
-
+                                        aria-label="Editar la aerolínea <?= htmlspecialchars($aero['nombreAerolinea']) ?>"
                                     >
                                         <img
                                             src="<?= url('public/img/icons/lapiz-editar.png') ?>"
                                             class= "img-fluid btn-tabla"
-                                            alt="icono editar aerolinea"
+                                            alt=""
                                         >
                                     </a>
                                     <button 
@@ -326,11 +327,12 @@ if ($diff > 0) {
                                         data-activo="<?= $aero['activo'] ?>"
                                         data-nombre="<?= htmlspecialchars($aero['nombreAerolinea']) ?>"
                                         title="<?= $aero['activo'] ? 'Desactivar Aerolínea' : 'Activar Aerolínea' ?>"
+                                        aria-label="<?= ($aero['activo'] ? 'Desactivar la aerolínea ' : 'Activar la aerolínea ') . htmlspecialchars($aero['nombreAerolinea']) ?>"
                                     >
                                         <img
                                             src="<?= url($aero['activo'] ? 'public/img/icons/trash.png' : 'public/img/icons/redo.png') ?>"
                                             class="img-fluid btn-tabla"
-                                            alt="<?= $aero['activo'] ? 'desactivar' : 'activar' ?>"
+                                            alt=""
                                         >
                                     </button>
                                 </div>
@@ -373,7 +375,7 @@ if ($diff > 0) {
                                             <div class="d-flex justify-content-between">
                                                 <span class="text-muted">Estado</span>
                                                 <span class="fw-medium <?= $aero['activo'] ? 'text-success' : 'text-secondary' ?>">
-                                                    <?= $aero['activo'] ? '● Activa' : '● Inactiva' ?>
+                                                    <?= $aero['activo'] ? '<span aria-hidden="true">●</span> Activa' : '<span aria-hidden="true">●</span> Inactiva' ?>
                                                 </span>
                                             </div>
                                         </div>
