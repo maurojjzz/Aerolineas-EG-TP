@@ -181,11 +181,11 @@ $stats =$ctrl->obtenerEstadisticas();
                                 </td>
                                 <td>
                                     <div class="d-flex justify-content-center align-items-center gap-2">
-                                        <a href="<?= url('index.php?pagina=novedades&seccion=editar&id=' . $n['idNovedad']) ?>" class="p-0 text-start bg-transparent border-0" title="Editar">
-                                            <img src="<?= url('public/img/icons/lapiz-editar.png') ?>" class="img-fluid btn-tabla" alt="editar">
+                                        <a href="<?= url('index.php?pagina=novedades&seccion=editar&id=' . $n['idNovedad']) ?>" class="p-0 text-start bg-transparent border-0" title="Editar" aria-label="Editar la novedad <?= htmlspecialchars($n['titulo']) ?>">
+                                            <img src="<?= url('public/img/icons/lapiz-editar.png') ?>" class="img-fluid btn-tabla" alt="">
                                         </a>
-                                        <button type="button" class="p-0 text-start bg-transparent border-0 btn-eliminar-novedad" data-id="<?= $n['idNovedad'] ?>" data-titulo="<?= htmlspecialchars($n['titulo']) ?>" title="Eliminar">
-                                            <img src="<?= url('public/img/icons/trash.png') ?>" class="img-fluid btn-tabla" alt="eliminar">
+                                        <button type="button" class="p-0 text-start bg-transparent border-0 btn-eliminar-novedad" data-id="<?= $n['idNovedad'] ?>" data-titulo="<?= htmlspecialchars($n['titulo']) ?>" title="Eliminar" aria-label="Eliminar la novedad <?= htmlspecialchars($n['titulo']) ?>">
+                                            <img src="<?= url('public/img/icons/trash.png') ?>" class="img-fluid btn-tabla" alt="">
                                         </button>
                                     </div>
                                 </td>

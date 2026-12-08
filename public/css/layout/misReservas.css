@@ -368,6 +368,7 @@
 }
 .linea-vuelo-modal::after {
     content: "✈";
+    content: "✈" / ""; /* el avión es decorativo: el lector de pantalla no lo lee */
     position: absolute;
     top: -10px;
     left: 50%;

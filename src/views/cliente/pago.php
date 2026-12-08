@@ -142,7 +142,7 @@ $fechaLlegada = date('d/m/Y', strtotime($reserva['fechaHoraLlegadaVuelo']));
             height:1px;background:#dee2e6;flex:1;position:relative;margin:0 10px;
         }
         .linea-vuelo-pago::after {
-            content:"✈";position:absolute;
+            content:"✈";content:"✈" / "";position:absolute;
             top:-10px;left:50%;transform:translateX(-50%);
             font-size:0.9rem;color:#0d6efd;
         }
@@ -216,13 +216,13 @@ $fechaLlegada = date('d/m/Y', strtotime($reserva['fechaHoraLlegadaVuelo']));
                 <h2 class="h5 fw-bold mb-3">Método de pago</h2>
                 <div class="d-flex gap-2 flex-wrap mb-4" role="group" aria-label="Método de pago">
                     <button class="metodo-btn selected" aria-pressed="true" onclick="seleccionarMetodo(this,'tarjeta')" type="button" tabindex="0">
-                        💳 Tarjeta de crédito
+                        <span aria-hidden="true">💳</span> Tarjeta de crédito
                     </button>
                     <button class="metodo-btn" aria-pressed="false" onclick="seleccionarMetodo(this,'debito')" type="button" tabindex="0">
-                        🏦 Tarjeta de débito
+                        <span aria-hidden="true">🏦</span> Tarjeta de débito
                     </button>
                     <button class="metodo-btn" aria-pressed="false" onclick="seleccionarMetodo(this,'transferencia')" type="button" tabindex="0">
-                        📲 Transferencia
+                        <span aria-hidden="true">📲</span> Transferencia
                     </button>
                 </div>
 
@@ -309,7 +309,7 @@ $fechaLlegada = date('d/m/Y', strtotime($reserva['fechaHoraLlegadaVuelo']));
                 </div>
 
                 <div class="d-flex align-items-center justify-content-center gap-2 mb-3">
-                    <span class="seguro-badge">🔒 Pago 100% seguro · Simulación</span>
+                    <span class="seguro-badge"><span aria-hidden="true">🔒</span> Pago 100% seguro · Simulación</span>
                 </div>
 
                 <!-- Botón pagar -->
@@ -319,7 +319,7 @@ $fechaLlegada = date('d/m/Y', strtotime($reserva['fechaHoraLlegadaVuelo']));
                         id="btnPagar"
                         data-loading-text="Procesando pago..."
                         tabindex="0">
-                    💳 Pagar $ <?= number_format($reserva['precioTotal'], 2, ',', '.') ?>
+                    <span aria-hidden="true">💳</span> Pagar $ <?= number_format($reserva['precioTotal'], 2, ',', '.') ?>
                 </button>
                 <a href="<?= url('index.php?pagina=mis-reservas') ?>"
                    class="btn btn-outline-secondary w-100" style="border-radius:12px;">
@@ -333,7 +333,7 @@ $fechaLlegada = date('d/m/Y', strtotime($reserva['fechaHoraLlegadaVuelo']));
         <div class="col-12 col-lg-5">
             <div class="bg-white rounded-4 shadow p-4" style="position:sticky;top:20px;">
 
-                <h2 class="h5 fw-bold mb-3">🧾 Resumen del pedido</h2>
+                <h2 class="h5 fw-bold mb-3"><span aria-hidden="true">🧾</span> Resumen del pedido</h2>
 
                 <!-- Aerolínea -->
                 <div class="d-flex align-items-center gap-2 mb-3">
@@ -415,7 +415,7 @@ $fechaLlegada = date('d/m/Y', strtotime($reserva['fechaHoraLlegadaVuelo']));
     <div id="pantallaExito" class="row justify-content-center">
         <div class="col-12 col-md-6">
             <div class="bg-white rounded-4 shadow p-5 text-center">
-                <div class="success-circle">✓</div>
+                <div class="success-circle"><span aria-hidden="true">✓</span></div>
                 <h2 class="fw-bold mb-2" style="color:#0d3262;">¡Pago confirmado!</h2>
                 <p class="text-muted mb-1">Tu reserva fue confirmada exitosamente.</p>
                 <p class="text-muted mb-4" style="font-size:0.85rem;">

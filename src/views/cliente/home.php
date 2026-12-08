@@ -54,9 +54,9 @@ $nombreCiudadReserva = static function (?string $texto): string {
 
 $badgeReserva = static function (string $estado): array {
     return match ($estado) {
-        'confirmada'        => ['text-bg-success', '✓ Confirmada'],
-        'pendiente de pago' => ['bg-warning text-dark', '⏳ Pendiente de pago'],
-        default             => ['text-bg-secondary', ucfirst($estado)],
+        'confirmada'        => ['text-bg-success', 'Confirmada', '✓'],
+        'pendiente de pago' => ['bg-warning text-dark', 'Pendiente de pago', '⏳'],
+        default             => ['text-bg-secondary', ucfirst($estado), ''],
     };
 };
 ?>
@@ -109,7 +109,7 @@ $badgeReserva = static function (string $estado): array {
                 <div class="col-12 col-lg-8">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <div class="d-flex align-items-center gap-2">
-                            <img src="<?= url('public/img/icons/reserva.png') ?>" style="width:30px;height:30px;object-fit:contain;" alt="Icono de reserva">
+                            <img src="<?= url('public/img/icons/reserva.png') ?>" style="width:30px;height:30px;object-fit:contain;" alt="">
                             <h2 class="fw-bold m-0 fs-5">Mis próximas reservas</h2>
                         </div>
                         <a href="<?= url('index.php?pagina=mis-reservas') ?>" class="badge bg-primary bg-opacity-10 text-primary fw-semibold text-decoration-none px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.875rem; transition: all 0.2s;" onmouseover="this.className='badge bg-primary text-white fw-semibold text-decoration-none px-3 py-2 rounded-pill shadow-sm'" onmouseout="this.className='badge bg-primary bg-opacity-10 text-primary fw-semibold text-decoration-none px-3 py-2 rounded-pill shadow-sm'">
@@ -127,7 +127,7 @@ $badgeReserva = static function (string $estado): array {
                     <?php else: ?>
                         <div class="row g-3">
                             <?php foreach ($proximasReservas as $r):
-                                [$badgeClass, $badgeTexto] = $badgeReserva((string)$r['estadoReserva']);
+                                [$badgeClass, $badgeTexto, $badgeIcono] = $badgeReserva((string)$r['estadoReserva']);
                                 $cantPasajeros = (int)($r['cantPasajeros'] ?? 0);
                             ?>
                                 <div class="col-12 col-md-6">
@@ -137,7 +137,7 @@ $badgeReserva = static function (string $estado): array {
                                                 <p class="text-muted m-0" style="font-size:0.75rem;">Código de reserva</p>
                                                 <p class="fw-bold fs-5 m-0">#<?= str_pad((string)(int)$r['idReserva'], 6, '0', STR_PAD_LEFT) ?></p>
                                             </div>
-                                            <span class="badge <?= $badgeClass ?> px-2 py-1" style="font-size:0.75rem;"><?= htmlspecialchars($badgeTexto) ?></span>
+                                            <span class="badge <?= $badgeClass ?> px-2 py-1" style="font-size:0.75rem;"><?php if ($badgeIcono !== ''): ?><span aria-hidden="true"><?= $badgeIcono ?></span> <?php endif; ?><?= htmlspecialchars($badgeTexto) ?></span>
                                         </div>
 
                                         <div class="d-flex align-items-center justify-content-between my-3">
@@ -145,7 +145,7 @@ $badgeReserva = static function (string $estado): array {
                                                 <p class="fw-semibold m-0"><?= htmlspecialchars($nombreCiudadReserva($r['origenVuelo'] ?? '')) ?> (<?= htmlspecialchars($r['codigoOrigen'] ?? '—') ?>)</p>
                                                 <p class="text-muted m-0" style="font-size:0.8rem;"><?= $fmtFechaReserva($r['fechaHoraSalidaVuelo'] ?? null) ?></p>
                                             </div>
-                                            <span class="text-primary fs-5">✈</span>
+                                            <span class="text-primary fs-5"><span aria-hidden="true">✈</span></span>
                                             <div class="text-end">
                                                 <p class="fw-semibold m-0"><?= htmlspecialchars($nombreCiudadReserva($r['destinoVuelo'] ?? '')) ?> (<?= htmlspecialchars($r['codigoDestino'] ?? '—') ?>)</p>
                                                 <p class="text-muted m-0" style="font-size:0.8rem;"><?= $fmtFechaReserva($r['fechaHoraLlegadaVuelo'] ?? null) ?></p>
@@ -176,7 +176,7 @@ $badgeReserva = static function (string $estado): array {
                 <div class="col-12 col-lg-4">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <div class="d-flex align-items-center gap-2">
-                            <span class="text-primary fs-5">📢</span>
+                            <span class="text-primary fs-5"><span aria-hidden="true">📢</span></span>
                             <h2 class="fw-bold m-0 fs-5">Novedades</h2>
                         </div>
                         <a href="<?= url('index.php?pagina=cliente-novedades') ?>" class="badge bg-primary bg-opacity-10 text-primary fw-semibold text-decoration-none px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.875rem; transition: all 0.2s;" onmouseover="this.className='badge bg-primary text-white fw-semibold text-decoration-none px-3 py-2 rounded-pill shadow-sm'" onmouseout="this.className='badge bg-primary bg-opacity-10 text-primary fw-semibold text-decoration-none px-3 py-2 rounded-pill shadow-sm'">
@@ -190,10 +190,10 @@ $badgeReserva = static function (string $estado): array {
                         <?php else: ?>
                             <?php foreach ($novedades as $nov): ?>
                             <a href="<?= url('index.php?pagina=cliente-novedad-detalle&id=' . $nov['idNovedad']) ?>"
-                               class="bg-white rounded-3 border p-3 d-flex gap-3 align-items-start text-decoration-none text-reset">
-                                <span class="visually-hidden">Ver novedad:</span>
+                               class="bg-white rounded-3 border p-3 d-flex gap-3 align-items-start text-decoration-none text-reset"
+                                aria-label="Leer la novedad: <?= htmlspecialchars($nov['titulo']) ?>">
                                 <?php if (!empty($nov['imagen'])): ?>
-                                    <img src="<?= htmlspecialchars($nov['imagen']) ?>" alt="Imagen de <?= htmlspecialchars($nov['titulo']) ?>" class="rounded-2 flex-shrink-0" style="width:70px;height:70px;object-fit:cover;">
+                                    <img src="<?= htmlspecialchars($nov['imagen']) ?>" alt="" class="rounded-2 flex-shrink-0" style="width:70px;height:70px;object-fit:cover;">
                                 <?php else: ?>
                                     <div class="rounded-2 bg-light d-flex align-items-center justify-content-center text-primary flex-shrink-0" style="width:70px;height:70px;">
                                         <i class="bi bi-megaphone fs-4"></i>

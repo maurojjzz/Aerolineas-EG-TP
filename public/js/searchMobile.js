@@ -74,6 +74,8 @@ function renderOpcionesAeropuerto(container, matches, inputEl, locationEl, resul
         div.innerHTML = `<strong>${a.code}</strong><span>${a.city}, ${a.country}</span>`;
 
         div.addEventListener("click", () => elegir(a));
+        div.addEventListener("focus", () => div.setAttribute("aria-selected", "true"));
+        div.addEventListener("blur", () => div.setAttribute("aria-selected", "false"));
         div.addEventListener("keydown", (event) => {
             if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();

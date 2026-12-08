@@ -87,7 +87,7 @@ $conteos = [
 
         <!-- Aviso -->
         <div class="d-flex align-items-center gap-2 mb-3 p-3 rounded-3" style="background:#f0f4ff;font-size:0.82rem;color:#444;">
-            ℹ️ Las reservas pendientes se cancelan automáticamente a los <strong>3 días</strong> sin pago.
+            <span aria-hidden="true">ℹ️</span> Las reservas pendientes se cancelan automáticamente a los <strong>3 días</strong> sin pago.
             Podés cancelar hasta <strong>72 horas antes</strong> del vuelo.
         </div>
 
@@ -136,10 +136,11 @@ $conteos = [
                         'pendiente de pago' => 'badge-pend',
                         default             => 'badge-canc',
                     };
-                    $badgeLabel = match($r['estadoReserva']) {
-                        'confirmada'        => '✓ Confirmada',
-                        'pendiente de pago' => '⏳ Pendiente de pago',
-                        default             => '✗ Cancelada',
+                    // El símbolo es decorativo: el lector de pantalla solo lee el estado.
+                    [$badgeIcono, $badgeLabel] = match($r['estadoReserva']) {
+                        'confirmada'        => ['✓', 'Confirmada'],
+                        'pendiente de pago' => ['⏳', 'Pendiente de pago'],
+                        default             => ['✗', 'Cancelada'],
                     };
 
                     // Serializar datos para el modal (sin JSON complejo en el atributo)
@@ -186,7 +187,7 @@ $conteos = [
                         </p>
                     </td>
                     <td data-label="Estado">
-                        <span class="badge-estado <?= $badgeClass ?>"><?= $badgeLabel ?></span>
+                        <span class="badge-estado <?= $badgeClass ?>"><span aria-hidden="true"><?= $badgeIcono ?></span> <?= $badgeLabel ?></span>
                         <?php if ($r['estadoReserva'] === 'pendiente de pago'): ?>
                             <p class="m-0 mt-1" style="font-size:0.7rem;color:#856404;">
                                 Paga antes del <?= date('d/m/Y H:i', $vencePago) ?>
@@ -211,7 +212,7 @@ $conteos = [
                         ?>
                         <?php if ($descuentoMostrado > 0): ?>
                             <div class="d-flex flex-wrap gap-1">
-                                <span class="badge bg-success" style="font-size:0.65rem;">🎉 -<?= number_format($descuentoMostrado, 2, ',', '.') ?>%</span>
+                                <span class="badge bg-success" style="font-size:0.65rem;"><span aria-hidden="true">🎉</span> -<?= number_format($descuentoMostrado, 2, ',', '.') ?>%</span>
                                 <?php foreach ($r['promos_aplicadas'] as $idx => $p): ?>
                                     <span class="badge bg-light text-dark border" style="font-size:0.6rem;" title="<?= htmlspecialchars($p['nombre']) ?>">
                                         <?= $idx + 1 ?>. -<?= (float)$p['descuentoPorcentaje'] ?>%
@@ -232,7 +233,7 @@ $conteos = [
                             <!-- Ver detalle -->
                             <button type="button" class="btn btn-outline-secondary btn-sm"
                                     onclick="abrirDetalle(<?= $dataId ?>)">
-                                Ver detalle
+                                Ver detalle<span class="visually-hidden"> de la reserva #<?= str_pad($r['idReserva'], 6, '0', STR_PAD_LEFT) ?></span>
                             </button>
 
                             <?php if ($puedeConfirmar): ?>
@@ -240,7 +241,7 @@ $conteos = [
                                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
                                 <input type="hidden" name="idReserva"  value="<?= $r['idReserva'] ?>">
                                 <button type="submit" class="btn btn-primary btn-sm fw-semibold">
-                                    💳 Pagar
+                                    <span aria-hidden="true"><span aria-hidden="true">💳</span></span> Pagar<span class="visually-hidden"> la reserva #<?= str_pad($r['idReserva'], 6, '0', STR_PAD_LEFT) ?></span>
                                 </button>
                             </form>
                             <?php endif; ?>
@@ -248,7 +249,7 @@ $conteos = [
                             <?php if ($puedeCancelar): ?>
                             <button type="button" class="btn btn-outline-danger btn-sm"
                                     onclick="abrirCancelar(<?= $dataId ?>)">
-                                Cancelar
+                                Cancelar<span class="visually-hidden"> la reserva #<?= str_pad($r['idReserva'], 6, '0', STR_PAD_LEFT) ?></span>
                             </button>
                             <?php endif; ?>
 
@@ -260,7 +261,7 @@ $conteos = [
                                 <button type="submit" class="btn btn-outline-primary btn-sm"
                                         data-loading-text="Enviando…"
                                         title="Reenviar el comprobante de pago por correo">
-                                    Comprobante
+                                    Comprobante<span class="visually-hidden"> de la reserva #<?= str_pad($r['idReserva'], 6, '0', STR_PAD_LEFT) ?></span>
                                 </button>
                             </form>
                             <?php endif; ?>
@@ -350,9 +351,9 @@ function abrirDetalle(idReserva) {
     if (!r) return;
 
     const badgeMap = {
-        'confirmada':       '<span style="background:#d1e7dd;color:#0a3622;border:1px solid #86efac;font-size:0.78rem;padding:3px 12px;border-radius:20px;font-weight:600;">✓ Confirmada</span>',
-        'pendiente de pago':'<span style="background:#fff3cd;color:#856404;border:1px solid #ffc107;font-size:0.78rem;padding:3px 12px;border-radius:20px;font-weight:600;">⏳ Pendiente de pago</span>',
-        'cancelada':        '<span style="background:#e9ecef;color:#495057;border:1px solid #ced4da;font-size:0.78rem;padding:3px 12px;border-radius:20px;font-weight:600;">✗ Cancelada</span>',
+        'confirmada':       '<span style="background:#d1e7dd;color:#0a3622;border:1px solid #86efac;font-size:0.78rem;padding:3px 12px;border-radius:20px;font-weight:600;"><span aria-hidden="true">✓</span> Confirmada</span>',
+        'pendiente de pago':'<span style="background:#fff3cd;color:#856404;border:1px solid #ffc107;font-size:0.78rem;padding:3px 12px;border-radius:20px;font-weight:600;"><span aria-hidden="true">⏳</span> Pendiente de pago</span>',
+        'cancelada':        '<span style="background:#e9ecef;color:#495057;border:1px solid #ced4da;font-size:0.78rem;padding:3px 12px;border-radius:20px;font-weight:600;"><span aria-hidden="true">✗</span> Cancelada</span>',
     };
 
     const fmtFecha = (s) => {
@@ -395,7 +396,7 @@ function abrirDetalle(idReserva) {
                 <p class="text-muted m-0" style="font-size:0.8rem;">${fmtFecha(r.fechaHoraSalidaVuelo)}</p>
             </div>
             <div style="height:1px;background:#dee2e6;flex:1;position:relative;margin:0 16px;">
-                <span style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:1rem;color:#0d6efd;">✈</span>
+                <span style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:1rem;color:#0d6efd;"><span aria-hidden="true">✈</span></span>
             </div>
             <div class="text-end">
                 <p class="fw-bold fs-5 m-0">${r.destinoVuelo}</p>
@@ -426,7 +427,7 @@ function abrirDetalle(idReserva) {
             <div class="col-12 detalle-campo">
                 <label>Promociones aplicadas</label>
                 <div class="d-flex flex-wrap gap-1 mb-1">
-                    <span class="badge bg-success">🎉 -${parseFloat(r.descuento_efectivo || r.promos_aplicadas.reduce((sum, p) => sum + parseFloat(p.descuentoPorcentaje), 0)).toFixed(2)}%</span>
+                    <span class="badge bg-success"><span aria-hidden="true">🎉</span> -${parseFloat(r.descuento_efectivo || r.promos_aplicadas.reduce((sum, p) => sum + parseFloat(p.descuentoPorcentaje), 0)).toFixed(2)}%</span>
                     ${r.promos_aplicadas.map((p, i) => `<span class="badge bg-light text-dark border" style="font-size:0.65rem;">${i+1}. ${escapeHtml(p.nombre)} (-${parseFloat(p.descuentoPorcentaje).toFixed(2)}%)</span>`).join('')}
                 </div>
             </div>

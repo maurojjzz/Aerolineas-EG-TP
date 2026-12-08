@@ -16,10 +16,10 @@ $usuario = usuarioActual();
 >
     <div class="offcanvas-header">
         <span class="visually-hidden" id="offcanvasAdminLabel">Menú de <?= $rol === 'ceo' ? 'CEO' : 'administración' ?></span>
-        <a class="navbar-brand logoLink m-0" href="<?= htmlspecialchars($urlPanel) ?>">
+        <a class="navbar-brand logoLink m-0" href="<?= htmlspecialchars($urlPanel) ?>" aria-label="Volaré, ir al inicio">
             <img
                 src="<?= url('public/img/aerologo.webp') ?>"
-                alt="Logo de Volaré"
+                alt=""
                 class="logo"
             >
         </a>
@@ -33,7 +33,7 @@ $usuario = usuarioActual();
 
     <div class="offcanvas-body d-flex flex-column">
         <div class="mobile-user-box mb-3">
-            <img src="<?= url('public/img/icons/usuario.png') ?>" alt="Icono de usuario" class="icono_perfil-mobile">
+            <img src="<?= url('public/img/icons/usuario.png') ?>" alt="" class="icono_perfil-mobile">
             <div class="min-width-0">
                 <p class="mobile-user-name text-truncate">
                     <?= htmlspecialchars(($usuario['nombre'] ?? '') . ' ' . ($usuario['apellido'] ?? '')) ?>

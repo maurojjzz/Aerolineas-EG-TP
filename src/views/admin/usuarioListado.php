@@ -225,8 +225,9 @@ if ($diff > 0) {
                                             href="<?= url('index.php?pagina=usuario&seccion=detalle&id=' . $u['idUsuario']) ?>" 
                                             class="p-0 text-start bg-transparent border-0 btn-ver-detalle"
                                             title="Ver Detalle"
+                                            aria-label="Ver el detalle de <?= htmlspecialchars($u['nombre'] . ' ' . $u['apellido']) ?>"
                                         >
-                                            <img src="<?= url('public/img/icons/readTabla.png') ?>" class="img-fluid btn-tabla" alt="icono ver detalle">
+                                            <img src="<?= url('public/img/icons/readTabla.png') ?>" class="img-fluid btn-tabla" alt="">
                                         </a>
 
                                         <!-- Editar usuario -->
@@ -234,8 +235,9 @@ if ($diff > 0) {
                                             href="<?= url('index.php?pagina=usuario&seccion=editar&id=' . $u['idUsuario']) ?>" 
                                             class="p-0 text-start bg-transparent border-0"
                                             title="Editar Usuario"
+                                            aria-label="Editar a <?= htmlspecialchars($u['nombre'] . ' ' . $u['apellido']) ?>"
                                         >
-                                            <img src="<?= url('public/img/icons/lapiz-editar.png') ?>" class="img-fluid btn-tabla" alt="icono editar usuario">
+                                            <img src="<?= url('public/img/icons/lapiz-editar.png') ?>" class="img-fluid btn-tabla" alt="">
                                         </a>
 
                                         <!-- Activar / Desactivar -->
@@ -246,8 +248,9 @@ if ($diff > 0) {
                                             data-activo="<?= $u['activo'] ?>"
                                             data-nombre="<?= htmlspecialchars($u['nombre'] . ' ' . $u['apellido']) ?>"
                                             title="<?= $u['activo'] ? 'Desactivar Usuario' : 'Activar Usuario' ?>"
+                                            aria-label="<?= ($u['activo'] ? 'Desactivar a ' : 'Activar a ') . htmlspecialchars($u['nombre'] . ' ' . $u['apellido']) ?>"
                                         >
-                                            <img src="<?= url($u['activo'] ? 'public/img/icons/trash.png' : 'public/img/icons/redo.png') ?>" class="img-fluid btn-tabla" alt="<?= $u['activo'] ? 'desactivar' : 'activar' ?>">
+                                            <img src="<?= url($u['activo'] ? 'public/img/icons/trash.png' : 'public/img/icons/redo.png') ?>" class="img-fluid btn-tabla" alt="">
                                         </button>
                                     </div>
                                 </td>
@@ -287,7 +290,7 @@ if ($diff > 0) {
                                                 <div class="d-flex justify-content-between">
                                                     <span class="text-muted">Estado</span>
                                                     <span class="fw-medium <?= $u['activo'] ? 'text-success' : 'text-secondary' ?>">
-                                                        <?= $u['activo'] ? '● Activo' : '● Inactivo' ?>
+                                                        <?= $u['activo'] ? '<span aria-hidden="true">●</span> Activo' : '<span aria-hidden="true">●</span> Inactivo' ?>
                                                     </span>
                                                 </div>
                                                 <div class="d-flex justify-content-between">

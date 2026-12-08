@@ -18,8 +18,8 @@ require_once __DIR__ . '/navLinks.php';
          aria-labelledby="offcanvasNavbarLabel"
          role="dialog">
         <div class="offcanvas-header">
-            <a class="navbar-brand logoLink m-0" href="<?= htmlspecialchars($urlInicio) ?>">
-                <img class="logo" src="<?= url('public/img/aerologo.webp') ?>" alt="Volaré">
+            <a class="navbar-brand logoLink m-0" href="<?= htmlspecialchars($urlInicio) ?>" aria-label="Volaré, ir al inicio">
+                <img class="logo" src="<?= url('public/img/aerologo.webp') ?>" alt="">
             </a>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar menú"></button>
         </div>
@@ -29,7 +29,7 @@ require_once __DIR__ . '/navLinks.php';
 
             <?php if ($isLoggedIn): ?>
                 <div class="mobile-user-box mb-3">
-                    <img src="<?= url('public/img/icons/usuario.png') ?>" alt="Icono de usuario" class="icono_perfil-mobile">
+                    <img src="<?= url('public/img/icons/usuario.png') ?>" alt="" class="icono_perfil-mobile">
                     <div class="min-width-0">
                         <p class="mobile-user-name text-truncate"><?= htmlspecialchars($usuario['nombre'] ?? 'Mi Cuenta') ?></p>
                         <p class="mobile-user-role"><?= htmlspecialchars($rolLabel) ?></p>

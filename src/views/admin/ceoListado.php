@@ -272,14 +272,16 @@ function badgeEstadoCEO(string $estado): string {
                                             data-id="<?= $id ?>"
                                             data-nombre="<?= htmlspecialchars($nombreCompleto) ?>"
                                             data-accion="aprobar"
-                                            data-bs-toggle="tooltip" data-bs-title="Aprobar" data-bs-trigger="hover">✓</button>
+                                            data-bs-toggle="tooltip" data-bs-title="Aprobar" data-bs-trigger="hover"
+                                            aria-label="Aprobar la solicitud de <?= htmlspecialchars($nombreCompleto) ?>"><span aria-hidden="true"><span aria-hidden="true">✓</span></span></button>
 
                                         <button type="button"
                                             class="btn btn-sm btn-outline-danger py-0 px-2 btn-resolver-ceo"
                                             data-id="<?= $id ?>"
                                             data-nombre="<?= htmlspecialchars($nombreCompleto) ?>"
                                             data-accion="denegar"
-                                            data-bs-toggle="tooltip" data-bs-title="Denegar" data-bs-trigger="hover">✕</button>
+                                            data-bs-toggle="tooltip" data-bs-title="Denegar" data-bs-trigger="hover"
+                                            aria-label="Denegar la solicitud de <?= htmlspecialchars($nombreCompleto) ?>"><span aria-hidden="true">✕</span></button>
                                     <?php else: ?>
                                         <span class="text-muted" style="font-size:0.8rem;">Resuelto</span>
                                     <?php endif; ?>

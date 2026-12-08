@@ -782,7 +782,7 @@ if ($modoImpresion) {
                                         <div class="d-flex align-items-center justify-content-center gap-2">
                                             <div class="progress" style="width:60px;height:6px;">
                                                 <div class="progress-bar <?= $ocupacion >= 80 ? 'bg-danger' : ($ocupacion >= 50 ? 'bg-warning' : 'bg-success') ?>"
-                                                     role="progressbar" style="width: <?= min(100, $ocupacion) ?>%;"
+                                                     role="progressbar" aria-label="Ocupación" style="width: <?= min(100, $ocupacion) ?>%;"
                                                      aria-valuenow="<?= $ocupacion ?>" aria-valuemin="0" aria-valuemax="100"></div>
                                             </div>
                                             <span style="font-size:0.8rem;"><?= $ocupacion ?>%</span>

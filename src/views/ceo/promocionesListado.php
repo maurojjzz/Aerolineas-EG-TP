@@ -358,7 +358,7 @@ function badgeVigenciaPromo(array $p): string {
                                                     data-bs-placement="top"
                                                     data-bs-title="Ver detalle"
                                                     data-bs-trigger="hover"
-                                                    aria-label="Ver promoción"
+                                                    aria-label="Ver la promoción <?= htmlspecialchars($p['nombre']) ?>"
                                                 >
                                                     <img
                                                         src="<?= url('public/img/icons/readTabla.png') ?>"
@@ -374,7 +374,7 @@ function badgeVigenciaPromo(array $p): string {
                                                             data-bs-toggle="modal"
                                                             data-bs-target="#modalEditarPromocion"
                                                             data-id="<?= htmlspecialchars((string)$idPromo) ?>"
-                                                            aria-label="Editar promoción"
+                                                            aria-label="Editar la promoción <?= htmlspecialchars($p['nombre']) ?>"
                                                     >
                                                         <img
                                                             src="<?= url('public/img/icons/lapiz-editar.png') ?>"
@@ -398,7 +398,7 @@ function badgeVigenciaPromo(array $p): string {
                                                                 data-promo-id="<?= htmlspecialchars((string)$idPromo) ?>"
                                                                 data-promo-titulo="Eliminar promoción pendiente"
                                                                 data-promo-mensaje="¿Seguro que querés eliminar esta promoción pendiente? Esta acción no se puede deshacer."
-                                                                aria-label="Eliminar promoción"
+                                                                aria-label="Eliminar la promoción <?= htmlspecialchars($p['nombre']) ?>"
                                                         >
                                                             <img
                                                                 src="<?= url('public/img/icons/trash.png') ?>"
@@ -423,7 +423,7 @@ function badgeVigenciaPromo(array $p): string {
                                                                 data-promo-id="<?= htmlspecialchars((string)$idPromo) ?>"
                                                                 data-promo-titulo="Eliminar promoción denegada"
                                                                 data-promo-mensaje="¿Seguro que querés eliminar esta promoción denegada? Esta acción no se puede deshacer."
-                                                                aria-label="Eliminar promoción"
+                                                                aria-label="Eliminar la promoción <?= htmlspecialchars($p['nombre']) ?>"
                                                         >
                                                             <img
                                                                 src="<?= url('public/img/icons/trash.png') ?>"
@@ -447,7 +447,7 @@ function badgeVigenciaPromo(array $p): string {
                                                                 data-promo-titulo="Cancelar promoción"
                                                                 data-promo-mensaje="¿Seguro que querés cancelar esta promoción aprobada? Dejará de aplicarse a nuevas reservas."
                                                                 data-loading-text="Cancelando..."
-                                                                aria-label="Cancelar promoción">
+                                                                aria-label="Cancelar la promoción <?= htmlspecialchars($p['nombre']) ?>">
                                                             <img src="<?= url('public/img/icons/trash.png') ?>"
                                                                  class="img-fluid btn-tabla" alt="icono cancelar promoción">
                                                         </button>

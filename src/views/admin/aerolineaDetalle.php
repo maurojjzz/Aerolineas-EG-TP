@@ -215,7 +215,7 @@ $hastaPromos     = min($pagPromos * $porPaginaPromos, $totalPromosTab);
                 <p class="d-flex flex-row align-items-center justify-content-between fw-semibold m-0 mb-2">
                     Estado de la aerolinea
                     <span class="badge p-1 px-2 text-bg-<?= $aero['activo'] ? 'success' : 'secondary' ?>">
-                        <?= $aero['activo'] ? '● Activa' : '● Inactiva' ?>
+                        <?= $aero['activo'] ? '<span aria-hidden="true">●</span> Activa' : '<span aria-hidden="true">●</span> Inactiva' ?>
                     </span>
                 </p>
                 <div class="d-flex flex-column justify-content-evenly gap-2 h-100">
@@ -301,7 +301,7 @@ $hastaPromos     = min($pagPromos * $porPaginaPromos, $totalPromosTab);
                             <div class="bg-white border rounded-3 h-100">
                                 <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
                                     <div class="d-flex align-items-center gap-2">
-                                        <img src="<?= url('public/img/icons/placeholdersCards/avion.png') ?>" style="width:18px;height:18px;object-fit:contain;" alt="Icono de avión">
+                                        <img src="<?= url('public/img/icons/placeholdersCards/avion.png') ?>" style="width:18px;height:18px;object-fit:contain;" alt="">
                                         <span class="fw-semibold" style="font-size:0.9rem;">Vuelos más vendidos</span>
                                     </div>
                                     <a href="<?= adminAeroUrlDetalle($id, 'vuelos') ?>"
@@ -331,7 +331,7 @@ $hastaPromos     = min($pagPromos * $porPaginaPromos, $totalPromosTab);
                                                     <tr>
                                                         <td class="ps-0 border-0">
                                                             <div class="d-flex align-items-center gap-2">
-                                                                <img src="<?= url('public/img/icons/placeholdersCards/avion.png') ?>" style="width:14px;height:14px;object-fit:contain;opacity:0.4;" alt="Icono de avión">
+                                                                <img src="<?= url('public/img/icons/placeholdersCards/avion.png') ?>" style="width:14px;height:14px;object-fit:contain;opacity:0.4;" alt="">
                                                                 <?= htmlspecialchars($v['ruta']) ?>
                                                             </div>
                                                         </td>
@@ -351,7 +351,7 @@ $hastaPromos     = min($pagPromos * $porPaginaPromos, $totalPromosTab);
                             <div class="bg-white border rounded-3 h-100">
                                 <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
                                     <div class="d-flex align-items-center gap-2">
-                                        <img src="<?= url('public/img/icons/placeholdersCards/etiqueta.png') ?>" style="width:18px;height:18px;object-fit:contain;" alt="Icono de etiqueta">
+                                        <img src="<?= url('public/img/icons/placeholdersCards/etiqueta.png') ?>" style="width:18px;height:18px;object-fit:contain;" alt="">
                                         <span class="fw-semibold" style="font-size:0.9rem;">Promociones activas</span>
                                     </div>
                                     <a href="<?= adminAeroUrlDetalle($id, 'promociones') ?>"
@@ -386,7 +386,7 @@ $hastaPromos     = min($pagPromos * $porPaginaPromos, $totalPromosTab);
                             <div class="bg-white border rounded-3 h-100">
                                 <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
                                     <div class="d-flex align-items-center gap-2">
-                                        <img src="<?= url('public/img/icons/placeholdersCards/ceo.png') ?>" style="width:18px;height:18px;object-fit:contain;" alt="Icono de CEO">
+                                        <img src="<?= url('public/img/icons/placeholdersCards/ceo.png') ?>" style="width:18px;height:18px;object-fit:contain;" alt="">
                                         <span class="fw-semibold" style="font-size:0.9rem;">Tramos más recaudados</span>
                                     </div>
                                 </div>
@@ -411,7 +411,7 @@ $hastaPromos     = min($pagPromos * $porPaginaPromos, $totalPromosTab);
                                                     <tr>
                                                         <td class="ps-0 border-0">
                                                             <div class="d-flex align-items-center gap-2">
-                                                                <img src="<?= url('public/img/icons/placeholdersCards/avion.png') ?>" style="width:14px;height:14px;object-fit:contain;opacity:0.4;" alt="Icono de avión">
+                                                                <img src="<?= url('public/img/icons/placeholdersCards/avion.png') ?>" style="width:14px;height:14px;object-fit:contain;opacity:0.4;" alt="">
                                                                 <?= htmlspecialchars($t['ruta']) ?>
                                                             </div>
                                                         </td>
@@ -488,14 +488,14 @@ $hastaPromos     = min($pagPromos * $porPaginaPromos, $totalPromosTab);
                                             <td>
                                                 <div class="d-flex align-items-center gap-2">
                                                     <img src="<?= url('public/img/icons/placeholdersCards/avion.png') ?>"
-                                                         style="width:16px;height:16px;object-fit:contain;opacity:0.5;" alt="Icono de avión">
+                                                         style="width:16px;height:16px;object-fit:contain;opacity:0.5;" alt="">
                                                     <span class="fw-medium"><?= htmlspecialchars($v['origenVuelo']) ?></span>
                                                 </div>
                                             </td>
                                             <td>
                                                 <div class="d-flex align-items-center gap-2">
                                                     <img src="<?= url('public/img/icons/placeholdersCards/avion.png') ?>"
-                                                         style="width:16px;height:16px;object-fit:contain;opacity:0.5;" alt="Icono de avión">
+                                                         style="width:16px;height:16px;object-fit:contain;opacity:0.5;" alt="">
                                                     <span class="fw-medium"><?= htmlspecialchars($v['destinoVuelo']) ?></span>
                                                 </div>
                                             </td>

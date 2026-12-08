@@ -432,7 +432,7 @@ $urlPaginaHistorial = static function (int $numeroPagina): string {
                                     ?>
                                     <?php if ($descuentoMostrado > 0): ?>
                                         <div class="d-flex flex-wrap gap-1 promocion-container">
-                                            <span class="badge bg-success" style="font-size:0.65rem;">🎉 -<?= number_format($descuentoMostrado, 2, ',', '.') ?>%</span>
+                                            <span class="badge bg-success" style="font-size:0.65rem;"><span aria-hidden="true">🎉</span> -<?= number_format($descuentoMostrado, 2, ',', '.') ?>%</span>
                                             <?php foreach ($compra['promos_aplicadas'] as $idx => $p): ?>
                                                 <span class="badge bg-light text-dark border" style="font-size:0.6rem;" title="<?= htmlspecialchars($p['nombre']) ?>">
                                                     <?= $idx + 1 ?>. -<?= (float)$p['descuentoPorcentaje'] ?>%
@@ -447,14 +447,14 @@ $urlPaginaHistorial = static function (int $numeroPagina): string {
                                     <span class="compra-total"><?= $fmtPesos($compra['precioTotal'] ?? 0) ?></span>
                                 </td>
                                 <td data-label="Estado">
-                                    <span class="badge-estado badge-conf">✓ Confirmada</span>
+                                    <span class="badge-estado badge-conf"><span aria-hidden="true">✓</span> Confirmada</span>
                                 </td>
                                 <td data-label="Acción">
                                     <button type="button"
                                             class="btn btn-outline-secondary btn-sm"
                                             title="Ver detalle de la compra"
                                             onclick="abrirDetalleCompra(<?= $idReservaCompra ?>)">
-                                        Detalle
+                                        Detalle<span class=\"visually-hidden\"> de la compra #<?= str_pad((string)$idReservaCompra, 6, '0', STR_PAD_LEFT) ?></span>
                                     </button>
                                 </td>
                             </tr>
@@ -570,7 +570,7 @@ function abrirDetalleCompra(idCompra) {
                 <p class="detalle-codigo">${padId(compra.idReserva)}</p>
                 <p class="detalle-meta">Compra realizada el ${fmtFecha(compra.fechaReserva)}</p>
             </div>
-            <span class="badge-estado badge-conf">✓ Confirmada</span>
+            <span class="badge-estado badge-conf"><span aria-hidden="true">✓</span> Confirmada</span>
         </div>
 
         <hr>
@@ -589,7 +589,7 @@ function abrirDetalleCompra(idCompra) {
                 <p class="detalle-ciudad">${escapeHtml(ciudad(compra.origenVuelo))}</p>
                 <p class="detalle-fecha">${fmtFecha(compra.fechaHoraSalidaVuelo)}</p>
             </div>
-            <span class="detalle-flecha">✈</span>
+            <span class="detalle-flecha"><span aria-hidden="true">✈</span></span>
             <div class="text-end">
                 <span class="detalle-iata">${escapeHtml(compra.codigoDestino)}</span>
                 <p class="detalle-ciudad">${escapeHtml(ciudad(compra.destinoVuelo))}</p>
@@ -616,7 +616,7 @@ function abrirDetalleCompra(idCompra) {
             <div class="col-12 detalle-campo">
                 <label>Promociones aplicadas</label>
                 <div class="d-flex flex-wrap gap-1 mb-1">
-                    <span class="badge bg-success">🎉 -${parseFloat(compra.descuento_efectivo || compra.promos_aplicadas.reduce((sum, p) => sum + parseFloat(p.descuentoPorcentaje), 0)).toFixed(2)}%</span>
+                    <span class="badge bg-success"><span aria-hidden="true">🎉</span> -${parseFloat(compra.descuento_efectivo || compra.promos_aplicadas.reduce((sum, p) => sum + parseFloat(p.descuentoPorcentaje), 0)).toFixed(2)}%</span>
                     ${compra.promos_aplicadas.map((p, i) => `<span class="badge bg-light text-dark border" style="font-size:0.65rem;">${i+1}. ${escapeHtml(p.nombre)} (-${parseFloat(p.descuentoPorcentaje).toFixed(2)}%)</span>`).join('')}
                 </div>
             </div>

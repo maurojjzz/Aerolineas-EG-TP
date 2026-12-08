@@ -969,8 +969,12 @@ ul .nav-item .nav-link:hover {
 #dropdownNotificaciones {
     transition: transform 0.2s ease, background-color 0.2s ease;
     border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
+}
+
+/* Sin contorno al hacer clic, pero con el mismo foco visible que el resto al usar teclado */
+#dropdownNotificaciones:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
 }
 
 /* Efecto al hacer hover (pasar el mouse por encima) */

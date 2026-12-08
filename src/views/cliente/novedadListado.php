@@ -53,14 +53,14 @@ if (!in_array($tabActual, ['novedades', 'promociones'], true)) {
                 <a class="nav-link <?= $tabActual === 'novedades' ? 'active fw-bold' : 'bg-white text-dark border' ?>" 
                    <?= $tabActual === 'novedades' ? 'aria-current="page"' : '' ?>
                    href="<?= url('index.php?pagina=cliente-novedades&tab=novedades') ?>">
-                   📢 Novedades
+                   <span aria-hidden="true">📢</span> Novedades
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link <?= $tabActual === 'promociones' ? 'active fw-bold' : 'bg-white text-dark border' ?>" 
                    <?= $tabActual === 'promociones' ? 'aria-current="page"' : '' ?>
                    href="<?= url('index.php?pagina=cliente-novedades&tab=promociones') ?>">
-                   🏷️ Promociones
+                   <span aria-hidden="true">🏷️</span> Promociones
                 </a>
             </li>
         </ul>

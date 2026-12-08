@@ -128,10 +128,10 @@ $homeDestVariantes = ['a', 'b', 'c'];
         </div>
 
         <!-- ── Últimas novedades ──────────────────────────────── -->
-        <aside class="home-destacados-panel home-destacados-novedades">
+        <section class="home-destacados-panel home-destacados-novedades" aria-labelledby="tituloNovedadesHome">
             <div class="home-destacados-head">
                 <div class="home-destacados-head-text">
-                    <h2 class="home-destacados-title">Últimas novedades</h2>
+                    <h2 class="home-destacados-title" id="tituloNovedadesHome">Últimas novedades</h2>
                     <p class="home-destacados-sub">Lo último de Volaré.</p>
                 </div>
                 <a href="<?= url('index.php?pagina=cliente-novedades') ?>" class="home-destacados-link">
@@ -181,7 +181,7 @@ $homeDestVariantes = ['a', 'b', 'c'];
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
-        </aside>
+        </section>
     </div>
 
     <!-- ── Beneficios ─────────────────────────────────────────── -->

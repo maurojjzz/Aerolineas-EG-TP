@@ -140,3 +140,34 @@ footer a:visited,
         scroll-behavior: auto !important;
     }
 }
+
+/* El selector de archivo del logotipo está oculto: cuando recibe el foco por
+   teclado, el recuadro de vista previa muestra el mismo contorno de foco. */
+form:has(#logo:focus-visible) #logoPreview {
+    outline: 3px solid #0b5ed7 !important;
+    outline-offset: 2px;
+}
+
+/* Botón para desplegar el detalle de una fila de los listados (lo agrega
+   accesibilidad.js). Es transparente y cubre la primera celda. */
+.celda-desplegable {
+    position: relative;
+}
+
+.btn-desplegar-fila {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.btn-desplegar-fila:focus-visible {
+    outline-offset: -3px !important;
+    box-shadow: none !important;
+}
+

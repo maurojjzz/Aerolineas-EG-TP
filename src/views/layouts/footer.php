@@ -7,8 +7,8 @@ require_once __DIR__ . '/../components/navLinks.php';
 
             <!-- Columna 1: Brand & Slogan -->
             <div class="col-12 col-md-3">
-                <a class="d-inline-block mb-1" href="<?= htmlspecialchars($urlInicio) ?>">
-                    <img class="logo" src="<?= url('public/img/aerologo.webp') ?>" alt="Logo de Volaré" style="max-height: 45px;">
+                <a class="d-inline-block mb-1" href="<?= htmlspecialchars($urlInicio) ?>" aria-label="Volaré, ir al inicio">
+                    <img class="logo" src="<?= url('public/img/aerologo.webp') ?>" alt="" style="max-height: 45px;">
                 </a>
                 <p class="text-white-50 small">
                     Conectamos personas y destinos con una experiencia rápida, segura y confiable. Volaré.
