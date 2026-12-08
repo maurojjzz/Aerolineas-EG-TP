@@ -33,9 +33,16 @@
             </div>
 
             <div class="col-12 col-lg-7 d-flex flex-column align-items-center align-items-lg-end justify-content-center ">
+                <?php
+                $redirectLogin = urlRedireccionSegura($_GET['redirect'] ?? ($_SESSION['login_redirect'] ?? null), '');
+                if ($redirectLogin !== '') {
+                    $_SESSION['login_redirect'] = $redirectLogin;
+                }
+                ?>
                 <form action="<?= url('src/routes/usuarios.php?accion=login') ?>" method="POST" class="formContainer  rounded-3 shadow-lg p-4 me-lg-5 " data-loading-form >
-<p class="small text-secondary mb-2">Los campos con <span class="text-danger" aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> son obligatorios.</p>
-                    <h1 class="fs-1 fw-semibold titleForm">Iniciar Sesión</h1>
+                    <input type="hidden" name="redirect" value="<?= htmlspecialchars($redirectLogin) ?>">
+                    <p class="small text-secondary mb-2">Los campos con <span class="text-danger" aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> son obligatorios.</p>
+                        <h1 class="fs-1 fw-semibold titleForm">Iniciar Sesión</h1>
                     <p class="text-muted text-break">Accedé a tu cuenta para gestionar reservas, vuelos o promociones.</p>
                     
                     <div class="form-group d-flex flex-column p-0">

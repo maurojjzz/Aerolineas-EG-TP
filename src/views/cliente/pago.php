@@ -28,7 +28,26 @@ if (!$reserva) {
     redirect('index.php?pagina=mis-reservas');
 }
 
-$u = usuarioActual();
+if (!estaLogueado()) {
+    $queryActual = $_SERVER['QUERY_STRING'] ?? '';
+    $destinoReserva = 'index.php' . ($queryActual !== '' ? '?' . $queryActual : '?pagina=reservar&idVuelo=' . $idVuelo . '&pasajeros=' . $pasajeros);
+    $_SESSION['login_redirect'] = urlRedireccionSegura($destinoReserva, 'index.php?pagina=cliente');
+    redirect('index.php?pagina=login&redirect=' . urlencode($_SESSION['login_redirect']));
+}
+
+if (rolActual() !== 'cliente') {
+    flash_set('error', 'Solo las cuentas de cliente pueden realizar reservas.');
+    redirect('index.php?pagina=buscar-vuelos');
+}
+
+$user = usuarioActual();
+$u = $ctrlUsu->obtenerUsuarioPorId((int)$user['idUsuario']);
+
+if (!$u) {
+    flash_set('error', 'No se pudieron obtener los datos de tu cuenta.');
+    redirect('index.php?pagina=login');
+}
+
 $horaSalida  = date('H:i',   strtotime($reserva['fechaHoraSalidaVuelo']));
 $fechaSalida = date('d/m/Y', strtotime($reserva['fechaHoraSalidaVuelo']));
 $horaLlegada = date('H:i',   strtotime($reserva['fechaHoraLlegadaVuelo']));
@@ -454,25 +473,71 @@ function seleccionarMetodo(btn, metodo) {
     }
 }
 
-function formatearTarjeta(input) {
-    let val = input.value.replace(/\D/g, '').substring(0, 16);
-    val = val.replace(/(.{4})/g, '$1 ').trim();
-    input.value = val;
+let ultimoBloqueOculto = false;
 
+function renderizarNumeroTarjeta(raw) {
     const display = document.getElementById('cardNumberDisplay');
-    const partes  = val.split(' ');
-    display.textContent = partes.map((p, i) =>
-        i < partes.length - 1 ? '••••' : p.padEnd(4, '•')
-    ).join(' ') || '•••• •••• •••• ••••';
+    if (!display) return;
+
+    if (!raw) {
+        display.textContent = '•••• •••• •••• ••••';
+        return;
+    }
+
+    // Dividimos los dígitos ingresados en bloques de hasta 4
+    const bloques = [];
+    for (let i = 0; i < raw.length; i += 4) {
+        bloques.push(raw.slice(i, i + 4));
+    }
+
+    const totalBloques = bloques.length;
+    const partesFormateadas = bloques.map((bloque, idx) => {
+        const esUltimoBloque = idx === totalBloques - 1;
+
+        // Mientras se escribe, se oculta un bloque cuando ya se empezó a escribir el siguiente.
+        // Si ya salió del input (ultimoBloqueOculto = true), también se oculta el último bloque.
+        const debeOcultarse = !esUltimoBloque || ultimoBloqueOculto;
+
+        if (debeOcultarse) {
+            return '•'.repeat(bloque.length);
+        }
+        return bloque;
+    });
+
+    display.textContent = partesFormateadas.join(' ');
+}
+
+function formatearTarjeta(input) {
+    const raw = input.value.replace(/\D/g, '').substring(0, 16);
+    const agrupado = raw.replace(/(.{4})/g, '$1 ').trim();
+    input.value = agrupado;
+
+    renderizarNumeroTarjeta(raw);
 
     // Detectar marca
-    const raw = val.replace(/\s/g,'');
     const brand = document.getElementById('cardBrand');
-    if (/^4/.test(raw))       brand.textContent = 'VISA';
+    if (/^4/.test(raw))          brand.textContent = 'VISA';
     else if (/^5[1-5]/.test(raw)) brand.textContent = 'MASTER';
     else if (/^3[47]/.test(raw))  brand.textContent = 'AMEX';
     else brand.textContent = metodoActual === 'debito' ? 'DÉBITO' : 'VISA';
 }
+
+(function configurarMascaraTarjeta() {
+    const inputTarjeta = document.getElementById('numeroTarjeta');
+    if (!inputTarjeta) return;
+
+    inputTarjeta.addEventListener('focus', function () {
+        ultimoBloqueOculto = false;
+        const raw = this.value.replace(/\D/g, '').substring(0, 16);
+        renderizarNumeroTarjeta(raw);
+    });
+
+    inputTarjeta.addEventListener('blur', function () {
+        ultimoBloqueOculto = true;
+        const raw = this.value.replace(/\D/g, '').substring(0, 16);
+        renderizarNumeroTarjeta(raw);
+    });
+})();
 
 function formatearVencimiento(input) {
     let val = input.value.replace(/\D/g,'').substring(0,4);

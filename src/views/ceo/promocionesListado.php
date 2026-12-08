@@ -746,12 +746,12 @@ function badgeVigenciaPromo(array $p): string {
                                     <div class="row g-2">
                                         <div class="col-6">
                                             <label class="form-label fw-semibold" style="font-size:0.9rem;" for="fechaInicio">Fecha Inicio *</label>
-                                            <input type="date" name="fechaInicio" id="fechaInicio" class="form-control" required min="<?= date('Y-m-d') ?>">
+                                            <input type="date" name="fechaInicio" id="fechaInicio" class="form-control" required>
                                             <div class="invalid-feedback" role="alert"></div>
                                         </div>
                                         <div class="col-6">
                                             <label class="form-label fw-semibold" style="font-size:0.9rem;" for="fechaFin">Fecha Fin *</label>
-                                            <input type="date" name="fechaFin" id="fechaFin" class="form-control" required min="<?= date('Y-m-d') ?>">
+                                            <input type="date" name="fechaFin" id="fechaFin" class="form-control" required>
                                             <div class="invalid-feedback" role="alert"></div>
                                         </div>
                                     </div>
@@ -1127,15 +1127,43 @@ document.addEventListener("DOMContentLoaded", function () {
             return msg === "";
         }
 
-        function alCambiar() {
+        function anioEstaCompleto(valorFecha) {
+            // valorFecha en <input type="date"> viene como "YYYY-MM-DD" cuando está completo,
+            // o vacío / parcial si el usuario aún está tipeando el año.
+            if (!valorFecha || !/^\d{4}-\d{2}-\d{2}$/.test(valorFecha)) return false;
+            const anio = parseInt(valorFecha.slice(0, 4), 10);
+            return anio >= 1000;
+        }
+
+        function alCambiar(e) {
+            const esEventoInput = e && e.type === "input";
+            const esFecha = this === inpInicio || this === inpFin;
+
+            // Si está escribiendo por teclado en un campo de fecha y el año aún no llegó a 4 dígitos,
+            // no interrumpimos ni mostramos error de rango todavía.
+            if (esEventoInput && esFecha && this.value && !anioEstaCompleto(this.value)) {
+                return;
+            }
+
             tocados.add(this.name);
             validarCampo(this);
-            // Si cambia una fecha, se revisa también la otra (si ya se tocó)
-            if (this === inpInicio && tocados.has("fechaFin"))    validarCampo(inpFin);
-            if (this === inpFin    && tocados.has("fechaInicio")) validarCampo(inpInicio);
-            // El calendario deshabilita los días fuera de rango
-            inpFin.min    = inpInicio.value || "";
-            inpInicio.max = inpFin.value || "";
+
+            if (this === inpInicio && tocados.has("fechaFin") && anioEstaCompleto(inpFin.value)) {
+                validarCampo(inpFin);
+            }
+            if (this === inpFin && tocados.has("fechaInicio") && anioEstaCompleto(inpInicio.value)) {
+                validarCampo(inpInicio);
+            }
+
+            // Actualizar min/max solo cuando la fecha tiene un año válido completo o en change/blur
+            if (!esEventoInput || !esFecha || anioEstaCompleto(this.value)) {
+                if (anioEstaCompleto(inpInicio.value)) {
+                    inpFin.min = inpInicio.value;
+                }
+                if (anioEstaCompleto(inpFin.value)) {
+                    inpInicio.max = inpFin.value;
+                }
+            }
         }
 
         // === Lógica dinámica según alcance ===
@@ -1185,27 +1213,23 @@ document.addEventListener("DOMContentLoaded", function () {
         function onVueloChange() {
             const opt = selVuelo.options[selVuelo.selectedIndex];
             const fechaVuelo = opt?.dataset?.fechaSalida; // YYYY-MM-DD
-            
+
             if (fechaVuelo) {
-                // La promo puede empezar como máximo el día del vuelo
                 inpFechaInicio.max = fechaVuelo;
-                // La promo puede terminar como máximo el día del vuelo
                 inpFechaFin.max = fechaVuelo;
-                
-                // Si la fecha actual ya supera el max, limpiarla
-                if (inpFechaInicio.value && inpFechaInicio.value > fechaVuelo) {
+
+                if (anioEstaCompleto(inpFechaInicio.value) && inpFechaInicio.value > fechaVuelo) {
                     inpFechaInicio.value = '';
                 }
-                if (inpFechaFin.value && inpFechaFin.value > fechaVuelo) {
+                if (anioEstaCompleto(inpFechaFin.value) && inpFechaFin.value > fechaVuelo) {
                     inpFechaFin.value = '';
                 }
-                
-                // Asegurar que fechaFin.min sea al menos fechaInicio
-                inpFechaFin.min = inpFechaInicio.value || todayISO;
+
+                inpFechaFin.min = anioEstaCompleto(inpFechaInicio.value) ? inpFechaInicio.value : todayISO;
             } else {
                 inpFechaInicio.max = '';
                 inpFechaFin.max = '';
-                inpFechaFin.min = inpFechaInicio.value || todayISO;
+                inpFechaFin.min = anioEstaCompleto(inpFechaInicio.value) ? inpFechaInicio.value : todayISO;
             }
         }
 
@@ -1244,11 +1268,31 @@ document.addEventListener("DOMContentLoaded", function () {
                 });
         }
 
-        // Se valida apenas se escribe o se elige un valor
-        const camposBase = [inpNombre, inpDesc, inpInicio, inpFin];
-        camposBase.forEach(function (c) {
+        const camposNoFecha = [inpNombre, inpDesc];
+        camposNoFecha.forEach(function (c) {
             c.addEventListener("input", alCambiar);
             c.addEventListener("change", alCambiar);
+        });
+
+        [inpInicio, inpFin].forEach(function (campoFecha) {
+            campoFecha.addEventListener("input", function () {
+                if (!this.value || !anioEstaCompleto(this.value)) return;
+                tocados.add(this.name);
+                validarCampo(this);
+                if (this === inpInicio && tocados.has("fechaFin") && anioEstaCompleto(inpFin.value)) {
+                    validarCampo(inpFin);
+                }
+                if (this === inpFin && tocados.has("fechaInicio") && anioEstaCompleto(inpInicio.value)) {
+                    validarCampo(inpInicio);
+                }
+            });
+
+            campoFecha.addEventListener("blur", function () {
+                tocados.add(this.name);
+                validarCampo(this);
+                if (this === inpInicio && tocados.has("fechaFin")) validarCampo(inpFin);
+                if (this === inpFin && tocados.has("fechaInicio")) validarCampo(inpInicio);
+            });
         });
 
         // También validar selects de alcance cuando cambian

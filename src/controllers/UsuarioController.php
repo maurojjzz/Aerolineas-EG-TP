@@ -236,6 +236,16 @@ class UsuarioController {
             'idAerolinea' => $usuario['idAerolinea'] !== null ? (int)$usuario['idAerolinea'] : null,
         ];
 
+        $destinoSolicitado = $_POST['redirect'] ?? ($_SESSION['login_redirect'] ?? null);
+        unset($_SESSION['login_redirect']);
+
+        if (!empty($destinoSolicitado)) {
+            $destinoSeguro = urlRedireccionSegura($destinoSolicitado, '');
+            if ($destinoSeguro !== '') {
+                redirect($destinoSeguro);
+            }
+        }
+
         switch ($usuario['rol']) {
             case 'ceo':
                 redirect('index.php?pagina=ceo');
