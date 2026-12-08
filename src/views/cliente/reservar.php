@@ -8,7 +8,8 @@ require_once __DIR__ . '/../../controllers/PromocionController.php';
 
 $idVuelo       = (int)($_GET['idVuelo'] ?? 0);
 $idVueloVuelta = (int)($_GET['idVueloVuelta'] ?? 0);
-$pasajeros     = max(1, min(9, (int)($_GET['pasajeros'] ?? 1)));
+$pasajerosSolicitados = (int)($_POST['cantPasajeros'] ?? $_GET['pasajeros'] ?? 1);
+$pasajeros     = max(1, min(9, $pasajerosSolicitados));
 
 if (!$idVuelo) redirect('index.php?pagina=buscar-vuelos');
 
@@ -27,7 +28,7 @@ if (!$vuelo) {
     redirect('index.php?pagina=buscar-vuelos');
 }
 
-if ($pasajeros > $vuelo['asientosDisponibles']) {
+if ($pasajeros > (int)$vuelo['asientosDisponibles']) {
     flash_set('error', 'No hay suficientes asientos disponibles para el vuelo de ida.');
     redirect('index.php?pagina=buscar-vuelos');
 }
@@ -41,7 +42,7 @@ if ($idVueloVuelta > 0) {
         redirect('index.php?pagina=buscar-vuelos');
     }
 
-    if ($pasajeros > $vueloVuelta['asientosDisponibles']) {
+    if ($pasajeros > (int)$vueloVuelta['asientosDisponibles']) {
         flash_set('error', 'No hay suficientes asientos disponibles para el vuelo de vuelta.');
         redirect('index.php?pagina=buscar-vuelos');
     }
@@ -51,6 +52,18 @@ if ($idVueloVuelta > 0) {
         flash_set('error', $errorVuelta);
         redirect('index.php?pagina=buscar-vuelos');
     }
+}
+
+$asientosDisponibles = max(0, (int)($vuelo['asientosDisponibles'] ?? 0));
+if (is_array($vueloVuelta)) {
+    $asientosDisponibles = min($asientosDisponibles, max(0, (int)($vueloVuelta['asientosDisponibles'] ?? 0)));
+}
+
+$maxOpciones = min(9, $asientosDisponibles);
+if ($asientosDisponibles <= 0) {
+    $pasajeros = 0;
+} else {
+    $pasajeros = max(1, min($pasajeros, $maxOpciones));
 }
 
 $user = usuarioActual();
@@ -108,8 +121,6 @@ foreach ($tramos as $tramo) {
         'promos_nombres'   => $promosNombres,
     ];
 }
-
-
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -237,8 +248,37 @@ foreach ($tramos as $tramo) {
                     <span class="badge-estado-pend">Pendiente de pago</span>
                 </div>
 
+                <!-- Selector editable de cantidad de pasajeros -->
+                <div class="mb-3 p-3 rounded-3 bg-light border">
+                    <label for="selectPasajerosReserva" class="form-label fw-semibold mb-1">
+                        Cantidad de pasajeros
+                    </label>
+                    <select id="selectPasajerosReserva"
+                            class="form-select"
+                            data-asientos-disponibles="<?= $asientosDisponibles ?>"
+                            data-max-permitido="<?= $maxOpciones ?>"
+                            <?= $asientosDisponibles < 1 ? 'disabled' : '' ?>>
+                        <?php if ($asientosDisponibles < 1): ?>
+                            <option value="0" selected>Sin asientos disponibles</option>
+                        <?php else: ?>
+                            <?php for ($i = 1; $i <= $maxOpciones; $i++): ?>
+                                <option value="<?= $i ?>" <?= $i === $pasajeros ? 'selected' : '' ?>>
+                                    <?= $i ?> <?= $i === 1 ? 'Pasajero' : 'Pasajeros' ?>
+                                </option>
+                            <?php endfor; ?>
+                        <?php endif; ?>
+                    </select>
+                    <small class="text-muted d-block mt-1">
+                        Asientos disponibles<?= $esIdaVuelta ? ' (mínimo ida/vuelta)' : '' ?>:
+                        <strong><?= $asientosDisponibles ?></strong>
+                    </small>
+                    <div id="errorPasajerosReserva" class="text-danger small mt-1 d-none" role="alert"></div>
+                </div>
+
                 <?php foreach ($tramosData as $i => $tramo): ?>
-                    <div class="<?= $i > 0 ? 'border-top pt-4 mt-4' : '' ?>">
+                    <div class="<?= $i > 0 ? 'border-top pt-4 mt-4' : '' ?> js-tramo-resumen"
+                         data-precio-unitario="<?= htmlspecialchars((string)(float)$tramo['vuelo']['precioVuelo']) ?>"
+                         data-descuento-pct="<?= htmlspecialchars((string)(float)$tramo['descuentoPct']) ?>">
                         <?php if ($esIdaVuelta): ?>
                             <p class="text-uppercase text-muted fw-bold mb-3" style="font-size:0.75rem;letter-spacing:1px;">
                                 <?= htmlspecialchars($tramo['titulo']) ?>
@@ -301,7 +341,7 @@ foreach ($tramos as $tramo) {
                             </div>
                             <div class="d-flex justify-content-between">
                                 <span class="text-muted">👥 Pasajeros</span>
-                                <span><?= $pasajeros ?> pasajero<?= $pasajeros > 1 ? 's' : '' ?></span>
+                                <span class="js-pasajeros-label"><?= $pasajeros ?> pasajero<?= $pasajeros !== 1 ? 's' : '' ?></span>
                             </div>
                         </div>
 
@@ -310,7 +350,7 @@ foreach ($tramos as $tramo) {
                         <!-- Precio -->
                         <div class="d-flex flex-column gap-1 mb-3" style="font-size:0.85rem;">
                             <div class="d-flex justify-content-between">
-                                <span class="text-muted">Tarifa base (x<?= $pasajeros ?>)</span>
+                                <span class="text-muted js-tarifa-label">Tarifa base (x<?= $pasajeros ?>)</span>
                                 <span>$ <?= number_format((float)$tramo['vuelo']['precioVuelo'], 2, ',', '.') ?> c/u</span>
                             </div>
                             <?php if (!empty($tramo['promos_aplicadas'])): ?>
@@ -324,7 +364,7 @@ foreach ($tramos as $tramo) {
                                 </div>
                                 <div class="d-flex justify-content-between">
                                     <span class="text-muted">Descuento</span>
-                                    <span class="text-success fw-semibold">- $ <?= number_format($tramo['precioBase'] - $tramo['subtotal'], 2, ',', '.') ?></span>
+                                    <span class="text-success fw-semibold js-descuento-monto">- $ <?= number_format($tramo['precioBase'] - $tramo['subtotal'], 2, ',', '.') ?></span>
                                 </div>
                                 <?php foreach ($tramo['promos_aplicadas'] as $idx => $p): ?>
                                     <div class="d-flex justify-content-between small text-muted">
@@ -336,7 +376,7 @@ foreach ($tramos as $tramo) {
                             <?php if ($esIdaVuelta): ?>
                                 <div class="d-flex justify-content-between">
                                     <span class="text-muted">Subtotal <?= htmlspecialchars($tramo['titulo']) ?></span>
-                                    <span class="fw-semibold">$ <?= number_format($tramo['subtotal'], 2, ',', '.') ?></span>
+                                    <span class="fw-semibold js-subtotal-tramo">$ <?= number_format($tramo['subtotal'], 2, ',', '.') ?></span>
                                 </div>
                             <?php endif; ?>
                         </div>
@@ -345,7 +385,7 @@ foreach ($tramos as $tramo) {
 
                 <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
                     <span class="fw-bold fs-5">TOTAL FINAL</span>
-                    <span class="fw-bold fs-5" style="color:#0d3262;">
+                    <span class="fw-bold fs-5" id="totalFinalReserva" style="color:#0d3262;">
                         $ <?= number_format($precioTotal, 2, ',', '.') ?>
                     </span>
                 </div>
@@ -368,13 +408,15 @@ foreach ($tramos as $tramo) {
                     <?php if ($idVueloVuelta > 0): ?>
                         <input type="hidden" name="idVueloVuelta" value="<?= $idVueloVuelta ?>">
                     <?php endif; ?>
-                    <input type="hidden" name="cantPasajeros" value="<?= $pasajeros ?>">
+                    <input type="hidden" name="cantPasajeros" id="inputCantPasajeros" value="<?= $pasajeros ?>">
                 </form>
 
                 <button type="submit" form="formReserva"
+                        id="btnConfirmarReserva"
                         class="btn btn-primary w-100 fw-semibold py-2 mb-2"
                         data-loading-text="Confirmando reserva..."
-                        style="font-size:1rem;">
+                        style="font-size:1rem;"
+                        <?= $asientosDisponibles < 1 ? 'disabled' : '' ?>>
                     <?= $esIdaVuelta ? 'Confirmar y reservar ambos vuelos' : 'Confirmar y reservar' ?>
                 </button>
                 <a href="<?= url('index.php?pagina=cliente') ?>" class="btn btn-outline-secondary w-100">
@@ -390,6 +432,127 @@ foreach ($tramos as $tramo) {
 
 <?php require_once './src/views/layouts/footer.php'; ?>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function () {
+    const select = document.getElementById('selectPasajerosReserva');
+    const hiddenInput = document.getElementById('inputCantPasajeros');
+    const errorEl = document.getElementById('errorPasajerosReserva');
+    const totalEl = document.getElementById('totalFinalReserva');
+    const btnConfirmar = document.getElementById('btnConfirmarReserva');
+    const form = document.getElementById('formReserva');
 
+    if (!select || !hiddenInput || !form) return;
+
+    const disponibles = parseInt(select.dataset.asientosDisponibles || '0', 10);
+    const maxPermitido = parseInt(select.dataset.maxPermitido || '9', 10);
+    const tramos = Array.from(document.querySelectorAll('.js-tramo-resumen'));
+
+    function formatoARS(valor) {
+        return '$ ' + Number(valor || 0).toLocaleString('es-AR', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function mostrarError(mensaje) {
+        select.classList.add('is-invalid');
+        if (errorEl) {
+            errorEl.textContent = mensaje;
+            errorEl.classList.remove('d-none');
+        }
+        if (btnConfirmar) btnConfirmar.disabled = true;
+    }
+
+    function limpiarError() {
+        select.classList.remove('is-invalid');
+        if (errorEl) {
+            errorEl.textContent = '';
+            errorEl.classList.add('d-none');
+        }
+        if (btnConfirmar && disponibles > 0) btnConfirmar.disabled = false;
+    }
+
+    function recalcularResumen(cant) {
+        let totalGeneral = 0;
+
+        tramos.forEach((tramoEl) => {
+            const precioUnitario = parseFloat(tramoEl.dataset.precioUnitario || '0');
+            const descuentoPct = parseFloat(tramoEl.dataset.descuentoPct || '0');
+
+            const precioBase = precioUnitario * cant;
+            const descuentoMonto = precioBase * (descuentoPct / 100);
+            const subtotalConDescuento = Math.round((precioBase - descuentoMonto) * 100) / 100;
+            totalGeneral += subtotalConDescuento;
+
+            const pasajerosLabel = tramoEl.querySelector('.js-pasajeros-label');
+            if (pasajerosLabel) {
+                pasajerosLabel.textContent = `${cant} pasajero${cant !== 1 ? 's' : ''}`;
+            }
+
+            const tarifaLabel = tramoEl.querySelector('.js-tarifa-label');
+            if (tarifaLabel) {
+                tarifaLabel.textContent = `Tarifa base (x${cant})`;
+            }
+
+            const descMontoEl = tramoEl.querySelector('.js-descuento-monto');
+            if (descMontoEl) {
+                descMontoEl.textContent = `- ${formatoARS(descuentoMonto)}`;
+            }
+
+            const subtotalEl = tramoEl.querySelector('.js-subtotal-tramo');
+            if (subtotalEl) {
+                subtotalEl.textContent = formatoARS(subtotalConDescuento);
+            }
+        });
+
+        if (totalEl) {
+            totalEl.textContent = formatoARS(totalGeneral);
+        }
+    }
+
+    function validarYActualizar() {
+        if (disponibles <= 0) {
+            hiddenInput.value = '0';
+            mostrarError('No hay asientos disponibles para realizar la reserva.');
+            return false;
+        }
+
+        const cant = parseInt(select.value, 10);
+        if (Number.isNaN(cant) || cant < 1) {
+            hiddenInput.value = '1';
+            mostrarError('Seleccioná al menos 1 pasajero.');
+            return false;
+        }
+
+        if (cant > disponibles) {
+            hiddenInput.value = String(disponibles);
+            mostrarError(`Solo hay ${disponibles} asiento${disponibles === 1 ? '' : 's'} disponible${disponibles === 1 ? '' : 's'}.`);
+            return false;
+        }
+
+        if (cant > maxPermitido) {
+            hiddenInput.value = String(maxPermitido);
+            mostrarError(`El máximo permitido por reserva es de ${maxPermitido} pasajeros.`);
+            return false;
+        }
+
+        hiddenInput.value = String(cant);
+        limpiarError();
+        recalcularResumen(cant);
+        return true;
+    }
+
+    select.addEventListener('change', validarYActualizar);
+
+    form.addEventListener('submit', function (e) {
+        if (!validarYActualizar()) {
+            e.preventDefault();
+            select.focus();
+        }
+    });
+
+    validarYActualizar();
+})();
+</script>
 </body>
 </html>

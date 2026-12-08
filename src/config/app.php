@@ -77,6 +77,21 @@ function redirect(string $path): void {
     exit;
 }
 
+function urlRedireccionSegura(?string $destino, string $fallback = 'index.php?pagina=cliente'): string {
+    if (!$destino) {
+        return $fallback;
+    }
+    $destino = trim($destino);
+    // Solo permitir rutas relativas que empiecen con index.php o / y no tengan protocolo externo ni //
+    if (preg_match('#^(https?:)?//#i', $destino) || str_contains($destino, "\r") || str_contains($destino, "\n")) {
+        return $fallback;
+    }
+    if (str_starts_with($destino, 'index.php') || str_starts_with($destino, '/')) {
+        return $destino;
+    }
+    return $fallback;
+}
+
 /**
  * Resuelve la URL pública base desde la variable de entorno APP_URL o .env.
  * Nunca usa $_SERVER['HTTP_HOST'] para evitar Host Header Injection en links

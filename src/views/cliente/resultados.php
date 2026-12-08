@@ -450,7 +450,7 @@ $textoVacio = !$esIdaVuelta
                         <?php elseif ($esIdaVuelta && $paso === 'vuelta'): ?>
                             <a href="<?= $urlPasoIda ?>" class="btn btn-primary mt-2">Volver a los vuelos de ida</a>
                         <?php else: ?>
-                            <a href="<?= url('index.php?pagina=cliente') ?>" class="btn btn-primary mt-2">Volver al inicio</a>
+                            <a href="<?= url('index.php?pagina=inicio') ?>" class="btn btn-primary mt-2">Volver al inicio</a>
                         <?php endif; ?>
                     </div>
                 <?php else: ?>
@@ -595,7 +595,13 @@ $textoVacio = !$esIdaVuelta
                                             <?= $textoBoton ?>
                                         </a>
                                     <?php elseif (!estaLogueado()): ?>
-                                        <a href="<?= url('index.php?pagina=login') ?>"
+                                        <?php
+                                        $urlReservaLogin = urlSeleccionarVuelo($v, $paso, $esIdaVuelta, $idVueloIda, $pasajeros);
+                                        $rutaRelativaReserva = parse_url($urlReservaLogin, PHP_URL_PATH)
+                                            ? (basename(parse_url($urlReservaLogin, PHP_URL_PATH)) . (parse_url($urlReservaLogin, PHP_URL_QUERY) ? '?' . parse_url($urlReservaLogin, PHP_URL_QUERY) : ''))
+                                            : ('index.php?pagina=reservar&idVuelo=' . (int)$v['idVuelo'] . '&pasajeros=' . (int)$pasajeros);
+                                        ?>
+                                        <a href="<?= url('index.php?pagina=login&redirect=' . urlencode($rutaRelativaReserva)) ?>"
                                         class="btn btn-outline-primary btn-sm mt-2 px-4">
                                             Iniciar sesión para reservar
                                         </a>
