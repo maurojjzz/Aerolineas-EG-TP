@@ -3,6 +3,7 @@ date_default_timezone_set('America/Argentina/Buenos_Aires');
 require_once __DIR__ . '/../../config/conexion.php';
 require_once __DIR__ . '/../../config/auth.php';
 require_once __DIR__ . '/../../controllers/ReservaController.php';
+require_once __DIR__ . '/../../controllers/UsuarioController.php';
 
 $idReserva = (int)($_GET['idReserva'] ?? 0);
 $idUsuario = (int)($_SESSION['usuario']['idUsuario'] ?? 0);
@@ -41,6 +42,7 @@ if (rolActual() !== 'cliente') {
 }
 
 $user = usuarioActual();
+$ctrlUsu = new UsuarioController($link);
 $u = $ctrlUsu->obtenerUsuarioPorId((int)$user['idUsuario']);
 
 if (!$u) {
