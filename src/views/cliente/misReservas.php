@@ -335,6 +335,15 @@ $conteos = [
 // Datos de todas las reservas embebidos en JS
 const reservasData = <?= json_encode(array_values($todasReservas), JSON_UNESCAPED_UNICODE) ?>;
 
+// Escapa texto antes de insertarlo en el HTML del modal (por ejemplo, el nombre de una promoción).
+const escapeHtml = (valor) => String(valor ?? '').replace(/[&<>"']/g, (caracter) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+}[caracter]));
+
 function abrirCancelar(idReserva) {
     const r = reservasData.find(x => x.idReserva == idReserva);
     if (!r) return;
